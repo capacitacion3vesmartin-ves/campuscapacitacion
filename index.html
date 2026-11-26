@@ -203,7 +203,18 @@ body.locked{overflow:hidden}
   .hero-img{position:absolute;right:30px;bottom:-18px;z-index:1;height:calc(100% - 16px);width:auto;max-width:520px;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 10px 24px rgba(0,0,0,.25))}
   .hero-in{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:60px 40px 100px}
   .hero h2,.hero p{position:relative;z-index:2}
-  .hero-tag{position:relative;z-index:2;display:inline-block;margin-bottom:16px;padding:7px 16px;border-radius:999px;background:var(--o);color:#fff;font-size:.78rem;font-weight:700;line-height:1.3;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}
+  .hero-tag{position:relative;z-index:2;display:inline-flex;align-items:center;gap:14px;margin-bottom:20px;padding:9px 22px 9px 9px;border-radius:14px;overflow:hidden;color:#fff;border:1.5px solid transparent;background:linear-gradient(rgba(4,38,20,.62),rgba(4,38,20,.62)) padding-box,linear-gradient(100deg,#d8b65a 0%,rgba(216,182,90,.25) 45%,rgba(255,255,255,.35) 100%) border-box;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 14px 30px -14px rgba(0,0,0,.55)}
+  .hero-tag .ht-ic{position:relative;z-index:1;flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;border:1.5px solid transparent;background:linear-gradient(135deg,#ff9a2e,var(--o)) padding-box,linear-gradient(135deg,#f3dc9a,#b8893a 55%,#e8cf8e) border-box;box-shadow:0 6px 14px -6px rgba(240,125,0,.9),inset 0 1px 0 rgba(255,255,255,.4)}
+  .hero-tag .ht-ic svg{width:21px;height:21px;fill:#fff;stroke:none;animation:beat 2.6s ease-in-out infinite}
+  .hero-tag .ht-tx{position:relative;z-index:1;display:flex;flex-direction:column;gap:2px;text-align:left;line-height:1.2}
+  .hero-tag small{font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#e8cf8e}
+  .hero-tag b{font-size:1rem;font-weight:700;letter-spacing:.005em}
+  .hero-tag:before{content:"";position:absolute;inset:3px;border-radius:11px;border:1px solid rgba(216,182,90,.32);pointer-events:none}
+  .hero-tag:after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent 0%,rgba(243,220,154,.28) 50%,transparent 100%);transform:translateX(-130%) skewX(-18deg);animation:htshine 6s ease-in-out infinite;pointer-events:none}
+  .hero-tag .ht-tx:after{content:"";position:absolute;right:-16px;top:50%;width:6px;height:6px;margin-top:-3px;background:#d8b65a;transform:rotate(45deg);box-shadow:0 0 8px rgba(216,182,90,.7)}
+  .hero-tag{padding-right:36px}
+  @keyframes htshine{0%,55%{transform:translateX(-130%) skewX(-18deg)}85%,100%{transform:translateX(320%) skewX(-18deg)}}
+  @media(prefers-reduced-motion:reduce){.hero-tag .ht-ic svg,.hero-tag:after{animation:none}}
   .hero h2{margin:0;max-width:640px;font-size:2.8rem;line-height:1.1;font-weight:800;letter-spacing:-.02em}
   .hero p{margin:16px 0 0;max-width:520px;font-size:1.05rem;line-height:1.55;opacity:.9}
 
@@ -217,12 +228,12 @@ body.locked{overflow:hidden}
   #res{columns:2;column-gap:14px;margin-top:24px}
   .rs{break-inside:avoid;padding:14px 18px}
 
-  #home{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);column-gap:48px;grid-template-rows:auto auto 1fr;align-items:start}
-  #home>.ttl:nth-child(1){grid-area:1/1}
-  #tienda{grid-area:2/1/4/2}
-  #home>.ttl:nth-child(3){grid-area:1/2}
-  #secs{grid-area:2/2}
-  .emps{grid-area:3/2;margin-top:6px;gap:16px}
+  #home{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);column-gap:48px;align-items:start}
+  .hc.hb{grid-column:1/-1}
+  .ttl.sp{display:flex;visibility:hidden}
+  .emps{margin-top:0;gap:16px}
+  #eq.tg{grid-template-columns:repeat(3,1fr)}
+  #eq.tg .bt:last-child:nth-child(odd){grid-column:auto;min-height:150px}
   .emp{padding:18px 20px;transition:transform .18s}
   .emp:hover{transform:translateY(-3px)}
   .emp b{font-size:1.1rem}
@@ -394,6 +405,159 @@ dialog.compact .tg .bt b{font-size:.78rem;margin-top:8px}
 .tel{display:flex;align-items:center;justify-content:center;gap:10px;padding:11px 14px;border-radius:16px;background:var(--o);color:#fff;text-decoration:none;font-size:1.05rem;box-shadow:0 12px 20px -14px var(--o)}
 .tel svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tel b{font-weight:800}
+@media (max-width:1023px){.ttl.sp{display:none}}
+
+/* ===== Comunidad MARTIN: banda con fondo propio ===== */
+.com{position:relative;overflow:hidden;margin-top:28px;padding:20px 14px 18px;border-radius:28px;color:#fff;background:linear-gradient(135deg,var(--gd) 0%,#04803a 55%,var(--g) 100%);box-shadow:0 22px 40px -22px var(--gd)}
+.com:before{content:"";position:absolute;right:-90px;top:-110px;width:300px;height:300px;border-radius:50%;border:44px solid rgba(255,255,255,.07);pointer-events:none}
+.com:after{content:"";position:absolute;left:-34px;bottom:-44px;width:110px;height:110px;border-radius:50%;background:var(--o);opacity:.9;pointer-events:none}
+.com>*{position:relative;z-index:1}
+.com .ttl{margin:0 0 4px;color:#fff;padding:0 4px}
+.com .ttl:before{background:var(--o)}
+.com .ttl:after{background:rgba(255,255,255,.28)}
+.comp{margin:0 0 16px;padding:0 4px;font-size:.84rem;font-weight:500;color:#fff;opacity:.88}
+/* Botones de Comunidad: estilo cristal, en fila (distinto a los de arriba) */
+.com #eq .bt,.com #eq .bt:last-child:nth-child(odd){background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:none;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;min-height:84px;padding:14px 56px 14px 14px;border-radius:20px}
+.com #eq .bt:before{display:none}
+.com #eq .bt:after{top:50%;right:14px;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff}
+.com #eq .bt .ic{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 6px 14px -6px rgba(0,0,0,.35);flex:none}
+.com #eq .bt .ic svg{width:24px;height:24px;stroke:var(--c)}
+.com #eq .bt b{margin:0;font-size:.95rem;font-weight:700;line-height:1.2;color:#fff}
+@media(max-width:1023px){.com #eq.tg{grid-template-columns:1fr;gap:10px}}
+@media(hover:hover){.com #eq .bt:hover{background:rgba(255,255,255,.22)}}
+
+/* ===== Accesos rápidos (barra inferior) integrada al diseño ===== */
+.bar{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(0,150,63,.12),rgba(240,125,0,.13)),var(--card);border:1.5px solid rgba(0,150,63,.28);box-shadow:0 20px 40px -26px rgba(6,40,20,.5)}
+.bar:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,150,63,.2) 1.4px,transparent 1.6px);background-size:18px 18px;pointer-events:none}
+.bar>.bp{z-index:1;background:none}
+.bar>.bp+.bp{border-top:1.5px dashed rgba(0,150,63,.3);border-radius:0}
+.qa-g{grid-template-columns:repeat(2,1fr)}
+.qa{flex-direction:row;justify-content:flex-start;text-align:left;gap:10px;min-height:58px;padding:9px 10px;border-radius:14px;border-left:4px solid var(--c);font-size:.76rem}
+.qa svg{width:34px;height:34px;padding:7px;border-radius:10px;background:var(--c);stroke:#fff}
+.qa small{font-size:.62rem}
+@media(min-width:1024px){.bar>.bp+.bp{border-top:0}}
+
+/* ===== Menos redondeo: esquinas más sobrias (se mantienen círculos y píldoras) ===== */
+.search input,.tbtn,.mpanel{border-radius:12px}
+.feat,.bar,.com{border-radius:16px}
+.bt,.bt.sm,.quick .bt.sm,.sec,.rs,.bp,.ayc,.wa,.tel,.pwi,.pwb{border-radius:12px}
+.emp{border-radius:14px}
+.ic,.bt .ic,.bt.sm .ic,.quick .bt.sm .ic,.feat .ic,.sec .ic,.ayn .ic,.wa .ic,.rs .ic,.rs .rimg img{border-radius:10px}
+.bt:after,.bt.sm:after{border-radius:7px}
+.ch,.feat .ch{border-radius:8px}
+.qa,.qa svg{border-radius:9px}
+.ct{border-radius:10px}
+.ct img{border-radius:7px}
+.ct b{border-radius:0 0 7px 7px}
+.lkc{border-radius:14px}
+.gcard,.lcard{border-radius:20px}
+.pad button{border-radius:14px}
+dialog{border-radius:16px 16px 0 0}
+@media(min-width:700px){dialog{border-radius:16px}}
+dialog.compact .tg .bt,dialog.compact .tg .bt:last-child:nth-child(odd){border-radius:10px}
+dialog.compact .tg .bt .ic{border-radius:9px}
+dialog.compact .tg .bt:after{border-radius:7px}
+.com #eq .bt,.com #eq .bt:last-child:nth-child(odd){border-radius:14px}
+.com #eq .bt:after{border-radius:50%}
+.com #eq .bt .ic{border-radius:50%}
+@media(min-width:1024px){.com{border-radius:20px}}
+
+/* ===== Costados de la página: filo verde y línea dorada fina ===== */
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(0,100,50,.08),transparent 14%,transparent 86%,rgba(0,100,50,.08))}
+body:after{content:"";position:fixed;inset:0;z-index:15;pointer-events:none;background:linear-gradient(180deg,#040605 0%,#0a3d1f 20%,#00963f 42%,#c6a15b 50%,#00963f 58%,#0a3d1f 80%,#040605 100%) left top/8px 100% no-repeat,linear-gradient(180deg,#040605 0%,#0a3d1f 20%,#00963f 42%,#c6a15b 50%,#00963f 58%,#0a3d1f 80%,#040605 100%) right top/8px 100% no-repeat}
+@media(max-width:1023px){body:after{background:linear-gradient(180deg,#040605 0%,#0a3d1f 20%,#00963f 42%,#c6a15b 50%,#00963f 58%,#0a3d1f 80%,#040605 100%) left top/5px 100% no-repeat,linear-gradient(180deg,#040605 0%,#0a3d1f 20%,#00963f 42%,#c6a15b 50%,#00963f 58%,#0a3d1f 80%,#040605 100%) right top/5px 100% no-repeat}}
+.bar:before{display:none}
+
+/* ===== Comunidad: botones sólidos de color ===== */
+.com #eq .bt,.com #eq .bt:last-child:nth-child(odd){background:linear-gradient(135deg,var(--c),var(--c2));border:0;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 14px 22px -14px rgba(0,0,0,.6)}
+.com #eq .bt:after{background:rgba(255,255,255,.25)}
+@media(hover:hover){.com #eq .bt:hover{background:linear-gradient(135deg,var(--c),var(--c2));filter:brightness(1.1)}}
+
+/* ===== Accesos rápidos / ayuda: banda naranja que resalta ===== */
+.bar{background:linear-gradient(135deg,#f07d00 0%,#ff9a2a 100%);border:0;box-shadow:0 24px 44px -22px rgba(240,125,0,.75)}
+.bar:before{background-image:radial-gradient(rgba(255,255,255,.22) 1.5px,transparent 1.7px)}
+.bar>.bp+.bp{border-top-color:rgba(255,255,255,.55)}
+.bar .bh>svg{fill:#fff}
+.bar .bh b,.bar .help>b,.bar .mid b{color:#fff}
+.bar .bh small,.bar .help>small,.bar .mid span{color:#fff;opacity:.95}
+.bar .mid>svg{background:#fff;border-radius:50%;padding:10px;box-shadow:0 10px 20px -10px rgba(0,0,0,.4)}
+.bar .qa{background:#fff;border:0;border-left:5px solid var(--c);font-weight:700;box-shadow:0 10px 18px -12px rgba(0,0,0,.5)}
+.bar .sup{box-shadow:0 14px 24px -12px rgba(6,60,30,.8)}
+@media(min-width:1024px){.bar>.bp+.bp:before{background:rgba(255,255,255,.55)}}
+
+/* ===== Ajuste de armonía: menos color ===== */
+body{overflow-x:clip}
+/* Comunidad MARTIN: franja a todo el ancho y sin bordes redondeados */
+.com,.bar+.x{border-radius:0}
+.com{width:100vw;margin-left:calc(50% - 50vw);margin-right:0;box-shadow:none;padding-left:max(5vw,calc((100vw - 760px)/2 + 5vw));padding-right:max(5vw,calc((100vw - 760px)/2 + 5vw));padding-top:26px;padding-bottom:26px}
+@media(min-width:1024px){.com{border-radius:0;padding-left:max(40px,calc((100vw - 1240px)/2 + 40px));padding-right:max(40px,calc((100vw - 1240px)/2 + 40px));padding-top:38px;padding-bottom:40px}}
+/* botones de Comunidad: tarjetas sólidas, un solo color de acento */
+.com #eq .bt,.com #eq .bt:last-child:nth-child(odd){background:var(--card);color:var(--tx);border:0;box-shadow:0 14px 22px -14px rgba(0,0,0,.55)}
+.com #eq .bt b{color:var(--tx)}
+.com #eq .bt .ic{background:var(--o);box-shadow:none}
+.com #eq .bt .ic svg{stroke:#fff}
+.com #eq .bt:after{background:rgba(240,125,0,.14);color:var(--o)}
+@media(hover:hover){.com #eq .bt:hover{background:var(--card);filter:none}}
+/* barra inferior: de vuelta a tonos de la página, con acento naranja arriba */
+.bar{background:var(--card);border:2px solid var(--g);border-top:5px solid var(--o);box-shadow:0 20px 40px -26px rgba(6,40,20,.5)}
+.bar:before{background-image:radial-gradient(rgba(0,150,63,.14) 1.5px,transparent 1.7px)}
+.bar>.bp+.bp{border-top-color:rgba(0,150,63,.3)}
+.bar .bh>svg{fill:var(--g)}
+.bar .bh b,.bar .help>b,.bar .mid b{color:var(--hg)}
+.bar .bh small,.bar .help>small{color:var(--mu);opacity:1}
+.bar .mid span{color:var(--tx);opacity:1}
+.bar .mid>svg{background:none;padding:0;box-shadow:none;border-radius:0}
+.bar .qa{background:var(--bg);border:1px solid var(--bd);border-left:5px solid var(--g);font-weight:700;box-shadow:none}
+.bar .qa svg{background:var(--g)}
+.bar .sup{box-shadow:0 12px 20px -12px var(--gd)}
+@media(min-width:1024px){.bar>.bp+.bp:before{background:var(--bd)}}
+@media(min-width:1024px){
+  .com{margin-top:42px;padding:30px 32px 32px;border-radius:32px}
+  .com:before{right:-80px;top:-130px;width:420px;height:420px;border-width:56px}
+  .com:after{left:-40px;bottom:-60px;width:150px;height:150px}
+  .com .ttl{margin:0 0 6px}
+  .comp{font-size:.95rem;margin-bottom:22px}
+}
+
+/* ===== Alineación: Comunidad al ancho de los demás botones + separador de columnas ===== */
+.com{width:auto;margin-left:0;margin-right:0;padding:22px 12px 14px;border-radius:16px}
+@media(min-width:1024px){
+  .com{margin-top:42px;padding:30px 28px 32px;border-radius:16px}
+  #home>.hc:nth-child(2){position:relative;align-self:stretch}
+  #home>.hc:nth-child(2):before{content:"";position:absolute;left:-25px;top:42px;bottom:0;width:2px;border-radius:2px;background:rgba(0,150,63,.28)}
+}
+/* ===== Comunidad: sin resplandor y Fotos del recuerdo destacado ===== */
+.com #eq .bt{animation:none}
+.com #eq .bt.foto{background:linear-gradient(120deg,#ff9f2e 0%,#f07d00 55%,#d96500 100%);color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.55),0 16px 26px -12px rgba(0,0,0,.55)}
+.com #eq .bt.foto b{color:#fff;font-weight:800;position:relative;z-index:1}
+.com #eq .bt.foto .ic{background:#fff}
+.com #eq .bt.foto .ic svg{stroke:var(--o)}
+.com #eq .bt.foto:after{background:#fff;color:var(--o);z-index:1}
+.com #eq .bt.foto:before{display:block;left:auto;right:56px;top:50%;bottom:auto;width:34px;height:40px;background:rgba(255,255,255,.14);border:3px solid rgba(255,255,255,.4);border-bottom-width:10px;border-radius:4px;transform:translateY(-50%) rotate(11deg);box-shadow:-20px 3px 0 -3px rgba(255,255,255,.2)}
+@media(hover:hover){.com #eq .bt.foto:hover{background:linear-gradient(120deg,#ff9f2e 0%,#f07d00 55%,#d96500 100%);filter:brightness(1.07)}}
+
+/* ===== Encabezado (hero) también en celular, versión compacta ===== */
+@media(max-width:1023px){
+  .hero{display:block;position:relative;overflow:hidden;color:#fff;background:linear-gradient(120deg,var(--gd) 0%,#04803a 60%,var(--g) 100%);border-radius:0 0 22px 22px;box-shadow:0 14px 26px -18px var(--gd)}
+  .hero:before{content:"";position:absolute;right:-70px;top:-90px;width:240px;height:240px;border-radius:50%;border:34px solid rgba(255,255,255,.06);pointer-events:none}
+  .hero:after{content:"";position:absolute;right:46px;bottom:-34px;width:68px;height:68px;border-radius:50%;background:var(--o);opacity:.95;pointer-events:none}
+  .hero-img{display:none}
+  .hero-in{position:relative;z-index:1;padding:16px 5vw 24px}
+  .hero h2,.hero p{position:relative;z-index:2}
+  .hero h2{margin:0;max-width:20ch;font-size:1.55rem;line-height:1.12;font-weight:800;letter-spacing:-.02em}
+  .hero p{margin:9px 0 0;max-width:34ch;font-size:.82rem;line-height:1.5;opacity:.9}
+  .hero-tag{position:relative;z-index:2;display:inline-flex;align-items:center;gap:11px;margin-bottom:16px;padding:7px 30px 7px 7px;border-radius:12px;overflow:hidden;color:#fff;border:1.5px solid transparent;background:linear-gradient(rgba(4,38,20,.62),rgba(4,38,20,.62)) padding-box,linear-gradient(100deg,#d8b65a 0%,rgba(216,182,90,.25) 45%,rgba(255,255,255,.35) 100%) border-box;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 12px 24px -14px rgba(0,0,0,.6)}
+  .hero-tag .ht-ic{position:relative;z-index:1;flex:none;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;border:1.5px solid transparent;background:linear-gradient(135deg,#ff9a2e,var(--o)) padding-box,linear-gradient(135deg,#f3dc9a,#b8893a 55%,#e8cf8e) border-box;box-shadow:0 6px 14px -6px rgba(240,125,0,.9),inset 0 1px 0 rgba(255,255,255,.4)}
+  .hero-tag .ht-ic svg{width:18px;height:18px;fill:#fff;stroke:none;animation:beat 2.6s ease-in-out infinite}
+  .hero-tag .ht-tx{position:relative;z-index:1;display:flex;flex-direction:column;gap:2px;text-align:left;line-height:1.2}
+  .hero-tag small{font-size:.56rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#e8cf8e}
+  .hero-tag b{font-size:.8rem;font-weight:700}
+  .hero-tag:before{content:"";position:absolute;inset:3px;border-radius:9px;border:1px solid rgba(216,182,90,.32);pointer-events:none}
+  .hero-tag:after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent 0%,rgba(243,220,154,.28) 50%,transparent 100%);transform:translateX(-130%) skewX(-18deg);animation:htshine 6s ease-in-out infinite;pointer-events:none}
+  .hero-tag .ht-tx:after{content:"";position:absolute;right:-16px;top:50%;width:5px;height:5px;margin-top:-2.5px;background:#d8b65a;transform:rotate(45deg);box-shadow:0 0 8px rgba(216,182,90,.7)}
+  @keyframes htshine{0%,55%{transform:translateX(-130%) skewX(-18deg)}85%,100%{transform:translateX(320%) skewX(-18deg)}}
+  @media(prefers-reduced-motion:reduce){.hero-tag .ht-ic svg,.hero-tag:after{animation:none}}
+}
 </style>
 </head>
 <body class="locked">
@@ -406,17 +570,29 @@ dialog.compact .tg .bt b{font-size:.78rem;margin-top:8px}
   <button data-open="escuela"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5-10-5zM6 11v5c3 2 9 2 12 0v-5"/></svg>Escuela de Entrenamiento</button>
   <button data-u="https://capacitacion3vesmartin-ves.github.io/resultadosconcursodeconocimientosmartin/"><svg viewBox="0 0 24 24"><path d="M8 4h8v3H8zM6 5H5v16h14V5h-1M9 12h6M9 16h6"/></svg>Evaluaciones generales</button>
 </nav><img src="data:image/png;base64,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" alt="Martin"></header>
-<section class="hero"><div class="hero-in"><div class="hero-tag">Plataforma creada con mucho cariño por parte del Equipo de Capacitación</div><h2>Aprende, practica y asesora con confianza</h2><p>Calculadores, consulta de productos, clases, diapositivas, evaluaciones y mucho más en un solo lugar.</p><img class="hero-img" src="https://drive.google.com/thumbnail?id=1F1UkNtCeInV3qwJUuDHN9tmL-Svlatzd&sz=w1000" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div></section>
+<section class="hero"><div class="hero-in"><div class="hero-tag"><span class="ht-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 5 6 5c2.2 0 3.6 1.2 4.5 2.6h3C14.4 6.2 15.8 5 18 5c3.3 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z"/></svg></span><span class="ht-tx"><small>Plataforma creada con mucho cariño</small><b>por parte del Equipo de Capacitación</b></span></div><h2>Aprende, practica y asesora con confianza</h2><p>Calculadores, consulta de productos, clases, diapositivas, evaluaciones y mucho más en un solo lugar.</p><img class="hero-img" src="https://drive.google.com/thumbnail?id=1F1UkNtCeInV3qwJUuDHN9tmL-Svlatzd&sz=w1000" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div></section>
 <main id="top">
   <div class="sbox"><div class="sbar"><div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar…" autocomplete="off"></div><button class="tbtn" id="theme" type="button" aria-label="Cambiar entre modo claro y oscuro"></button><div class="mwrap" id="mwrap"><button class="tbtn mbtn" id="mbtn" type="button" aria-label="Sonido" aria-expanded="false" aria-controls="mpanel"></button><div class="mpanel" id="mpanel" hidden><button id="mmute" type="button" aria-label="Silenciar o activar sonido"></button><input id="mvol" type="range" min="0" max="1" step="0.01" value="0.15" aria-label="Volumen de la música"><span id="mpct">15%</span></div></div></div>
   </div>
   <div id="res"></div>
   <div id="home">
-    <div class="ttl">Asesores en tienda<em>ACCESO RÁPIDO</em></div>
-    <div id="tienda"></div>
-    <div class="ttl">Mi formación</div>
-    <div id="secs"></div>
-    <div class="emps"><button class="emp" data-open="equipo"></button><button class="emp" data-open="empresa"></button></div>
+    <div class="hc">
+      <div class="ttl">Asesores en tienda<em>ACCESO RÁPIDO</em></div>
+      <div id="tienda"></div>
+    </div>
+    <div class="hc">
+      <div class="ttl">Nuestra familia Martin</div>
+      <div class="emps"><button class="emp" data-open="empresa"></button></div>
+      <div class="ttl">Mi formación</div>
+      <div id="secs"></div>
+    </div>
+    <div class="hc hb">
+      <div class="com">
+        <div class="ttl">Comunidad MARTIN</div>
+        <p class="comp">Momentos, historias y personas que nos unen</p>
+        <div class="tg" id="eq"></div>
+      </div>
+    </div>
   </div>
   <div class="bar" id="bar">
     <div class="bp"><div class="bh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><div><b>Accesos rápidos</b><small>Encuentra lo que necesitas al instante</small></div></div><div class="qa-g" id="qa"></div></div>
@@ -487,10 +663,13 @@ eval:{t:"Evaluaciones generales",d:"Balotario y resultados",k:"clip",p:4,u:"http
 mas:{t:"Más herramientas",d:"Próximamente",k:"more",p:3,g:[],h:masH()},
 ayuda:{t:"Soporte y orientación",d:"Contacta con tu capacitador",k:"headset",p:2,g:[],h:()=>ayudaH()},
 empresa:{dh:"Misión, visión y ADN",t:"La empresa",d:"Quiénes somos",k:"inst",p:5,g:[
- {i:[{t:"Identidad",k:"id",u:"https://capacitacion3vesmartin-ves.github.io/identidadmartin/"},{t:"Misión y visión",k:"inst",u:"https://capacitacion3vesmartin-ves.github.io/misionyvision/"},{t:"Himno MARTIN",k:"music",u:"https://capacitacion3vesmartin-ves.github.io/himnomartin/"},{t:"Cultura de servicio",k:"heart",u:""},{t:"Agradecimientos",k:"star",u:""}]}]},
-equipo:{dh:"Logros, cumpleaños y recuerdos",t:"Equipo MARTIN",d:"Las personas que hacen MARTIN",k:"team",p:3,g:[
- {i:[{t:"Cumpleaños",k:"cake",u:"https://capacitacion3vesmartin-ves.github.io/cumplea-osrepmartin/"},{t:"Fotos del recuerdo",k:"photo",u:"https://capacitacion3vesmartin-ves.github.io/fotospararecordarmartin/"},{t:"Historias que merecen ser contadas",k:"book",f:2,u:"https://capacitacion3vesmartin-ves.github.io/historiasquemerecensercontadasmartin/"},{t:"Logros",k:"trophy",u:"https://capacitacion3vesmartin-ves.github.io/logrosmartin/"},{t:"Aportes Supervisores",k:"bulb",u:""}]}]}
+ {i:[{t:"Identidad",k:"id",u:"https://capacitacion3vesmartin-ves.github.io/identidadmartin/"},{t:"Misión y visión",k:"inst",u:"https://capacitacion3vesmartin-ves.github.io/misionyvision/"},{t:"Himno MARTIN",k:"music",u:"https://capacitacion3vesmartin-ves.github.io/himnomartin/"},{t:"Cultura de servicio",k:"heart",u:""},{t:"Agradecimientos",k:"star",u:""}]}]}
 };
+/* Botones que antes estaban dentro de "Equipo MARTIN": ahora van directo en el inicio */
+let EQ=[
+{t:"Cumpleaños",k:"cake",u:"https://capacitacion3vesmartin-ves.github.io/cumplea-osrepmartin/"},
+{t:"Fotos del recuerdo",k:"photo",u:"https://capacitacion3vesmartin-ves.github.io/fotospararecordarmartin/"},
+{t:"Historias que merecen ser contadas",k:"book",u:"https://capacitacion3vesmartin-ves.github.io/historiasquemerecensercontadasmartin/"}];
 /* ================================================================ */
 const PAL=[["#f07d00","#c44f00"],["#1e63e0","#0f3a9e"],["#00a047","#06692f"],["#8a3fe0","#5a1fa8"],["#e0264f","#a3102f"],["#0aa6a6","#067272"]];
 const IC={chat:'<path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.2c.4 2.6 2.9 5.1 5.6 5.6l1.4-1.4-2-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-2z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
@@ -516,7 +695,7 @@ const svg=k=>`<svg viewBox="0 0 24 24">${IC[k]}</svg>`,sty=p=>`--c:${PAL[p][0]};
 function toast(m){tt.textContent=m;tt.classList.add("on");setTimeout(()=>tt.classList.remove("on"),2200)}
 const btn=(s,p,c)=>`<button class="bg bt${c?" "+c:""}" style="${sty(p%6)}" data-u="${s.u||""}"${s.m?` data-m="${s.m}"`:""}${s.pw?' data-pw="1"':""}${s.o?` data-open="${s.o}"`:""}><span class="ic">${svg(s.k)}</span><b>${s.t}</b></button>`;
 const EMP=(k,t,d)=>`<span class="ic">${svg(k)}</span><span><b>${t}</b><small>${d}</small></span><span class="ch">›</span>`;
-let HOME=["ingreso","escuela","eval"],INFER=["equipo","empresa"];
+let HOME=["ingreso","escuela","eval"],INFER=["empresa"];
 /* ===== Accesos rápidos: los 4 más usados (se guarda en este dispositivo) ===== */
 const USO_K="campus_uso_v1",QA_DEF=["o:calc","u:https://capacitacion3vesmartin-ves.github.io/consultaproductoscapa/","u:https://capacitacion3vesmartin-ves.github.io/mostrariossedes/","u:https://capacitacion3vesmartin-ves.github.io/capacitaciondeingreso/"];
 const getUso=()=>{try{return JSON.parse(localStorage.getItem(USO_K))||{}}catch(e){return{}}};
@@ -526,6 +705,7 @@ function catalogo(){
   TIENDA.forEach((s,n)=>{if(s.o==="mas")return;add(s.o?"o:"+s.o:(s.u?"u:"+s.u:""),s,n)});
   CALC.forEach((c,n)=>add("u:"+c[2],{t:"Calculador "+c[0],k:"calc",u:c[2]},n));
   Object.values(SEC).forEach(c=>{if(c.u)add("u:"+c.u,{t:c.t,k:c.k,u:c.u},c.p,c.t);(c.g||[]).forEach(g=>g.i.forEach(s=>{if(s.u&&!s.m)add("u:"+s.u,s,c.p,c.t)}))});
+  EQ.forEach((s,n)=>add("u:"+s.u,s,n+3,"Comunidad MARTIN"));
   return m;
 }
 function renderBar(){
@@ -544,6 +724,7 @@ function renderHome(){
   const f=TIENDA[0];
   if(f)$("tienda").innerHTML=`<button class="bg feat" style="${sty(0)}" ${f.o?`data-open="${f.o}"`:`data-u="${f.u||""}"`}><i>MÁS USADO</i><span class="ic">${svg(f.k)}</span><span><b>${f.t}</b><small>Toca para entrar</small></span><span class="ch">›</span></button><div class="quick">${TIENDA.slice(1).map((s,n)=>btn(s,n+1,n>=2?"sm":"")).join("")}</div>`;
   $("secs").innerHTML=HOME.map(id=>{const s=SEC[id];if(!s)return"";return `<button class="bg sec" style="${sty(s.p)}" ${s.u?`data-u="${s.u}"`:`data-open="${id}"`}><span class="ic">${svg(s.k)}</span><span><b>${s.t}</b><small>${s.d}</small></span><span class="ch">›</span></button>`}).join("");
+  $("eq").innerHTML=EQ.map((x,n)=>btn(x,n+3,/fotos/i.test(x.t)?"foto":"")).join("");
   document.querySelector(".emps").innerHTML=INFER.map(id=>{const s=SEC[id];return s?`<button class="emp" data-open="${id}">${EMP(s.k,s.t,s.dh||s.d)}</button>`:""}).join("");
 }
 renderHome();
@@ -561,6 +742,7 @@ q.addEventListener("input",()=>{
   const all=TIENDA.map(s=>({s,w:"Asesores en tienda",p:0}));
   CALC.forEach((c,n)=>all.push({s:{t:c[0],u:c[2],img:c[1]},w:"Calculador de materiales",p:0,c:CCOL[n]}));
   const th=a=>a.s.img?`<span class="ic rimg"><img src="${a.s.img}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>`:(IC[a.s.k]?`<span class="ic">${svg(a.s.k)}</span>`:"");
+  EQ.forEach((s,n)=>all.push({s,w:"Comunidad MARTIN",p:n+3}));
   Object.values(SEC).forEach(c=>{if(c.u)all.push({s:{t:c.t,u:c.u,k:c.k},w:"Mi formación",p:c.p});c.g.forEach(g=>g.i.forEach(s=>all.push({s,w:c.t+(g.h?" · "+g.h:""),p:c.p})))});
   const h=all.filter(a=>N(a.s.t+" "+a.w).includes(v)).map(a=>`<button class="rs" style="--c:${a.c||PAL[a.p][0]}" data-u="${a.s.u||""}"${a.s.m?` data-m="${a.s.m}"`:""}${a.s.nc?' data-nc="1"':""}${a.s.pw?' data-pw="1"':""}${a.s.o?` data-open="${a.s.o}"`:""}>${th(a)}<span class="rtx"><b>${a.s.t}</b><small>${a.w}</small></span></button>`).join("");
   res.innerHTML=h||'<p style="text-align:center;color:var(--mu)">Sin resultados</p>';
@@ -623,14 +805,18 @@ let fadeT,leaving=false,musicOn=false;
 function fade(to,ms,done){clearInterval(fadeT);const from=audio.volume,t0=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);audio.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k>=1){clearInterval(fadeT);done&&done()}},40)}
 function go(u){
   if(!u){toast("Enlace por configurar");return}
-  if(/^https:\/\/drive\.google\.com\//.test(u)){const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener noreferrer";document.body.appendChild(a);a.click();a.remove();return}
+  if(/^https:\/\/drive\.google\.com\//.test(u)){const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener noreferrer";document.body.appendChild(a);a.click();a.remove();stopMusicSoft();return}
   if(leaving)return;
   if(!audio.paused&&!audio.muted&&audio.volume>0){leaving=true;musicOn=true;let d=false;const nav=()=>{if(!d){d=true;location.href=u}};fade(0,900,nav);setTimeout(nav,1300)}
   else location.href=u;
 }
 addEventListener("pageshow",e=>{if(e.persisted){leaving=false;clearInterval(fadeT);audio.volume=vol;mv.value=vol;if(musicOn)play();musUI()}});
 const pw=$("pw"),pwi=$("pwi"),pwe=$("pwe");let pwu="",pwNew=false;
-function goNew(u){window.open(u,"_blank","noopener")}
+function stopMusicSoft(){
+  if(audio.paused||audio.muted||audio.volume<=0)return;
+  fade(0,1200,()=>{audio.pause();audio.volume=vol;musUI()});
+}
+function goNew(u){window.open(u,"_blank","noopener");stopMusicSoft()}
 const sn=$("soon");
 function soon(nombre){$("soont").textContent=nombre||"Próximamente...";$("soonn").textContent="Disponible muy pronto";sn.showModal()}
 const lbl=b=>{const n=b.querySelector("b");return(n?n.textContent:b.textContent).trim()};
@@ -685,6 +871,15 @@ window.Campus&&Campus.attach&&Campus.attach({setData(b){
   if(SEC.mas)SEC.mas.h=masH();
   if(b.HOME&&b.HOME.length)HOME=b.HOME;
   if(b.INFER)INFER=b.INFER;
+  /* "Equipo MARTIN" ya no existe: sus botones van directo en el inicio (aunque la hoja maestra todavía lo traiga) */
+  if(SEC.equipo){
+    const N=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim(),ex=[];
+    (SEC.equipo.g||[]).forEach(g=>(g.i||[]).forEach(x=>{if(!/^(logros|aportes supervisores)$/.test(N(x.t)))ex.push(x)}));
+    if(ex.length)EQ=ex;
+    delete SEC.equipo;
+  }
+  INFER=INFER.filter(id=>id!=="equipo");if(!INFER.includes("empresa"))INFER.push("empresa");
+  HOME=HOME.filter(id=>id!=="equipo");
   if(b.MENSAJES&&b.MENSAJES.length)MENSAJES=b.MENSAJES;
   FRASE_DIA=b.FRASE_DIA||"";MODO_FRASE=b.MODO_FRASE||"aleatoria";
   if(b.PIN_H)PIN_H=b.PIN_H;
