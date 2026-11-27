@@ -1,4 +1,4 @@
-﻿/* =====================================================================
+/* =====================================================================
    CAMPUS CAPACITACIÓN MARTIN — campus-config.js
    Conecta la página con la hoja maestra (Google Sheets + Apps Script).
    - Datos: claves (cifradas), frases, enlaces, calculadoras, textos, avisos.
