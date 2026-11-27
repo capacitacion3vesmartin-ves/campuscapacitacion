@@ -212,7 +212,11 @@ body.locked{overflow:hidden}
 .ur{flex-wrap:wrap}
 .ur .un{flex:1 1 150px}
 .ur.pend{background:#fff7e0;border-radius:10px;padding-left:8px;padding-right:8px}
-.ur .st.ap{background:#f59e0b;border-color:#f59e0b;color:#fff}
+.ur .bd{display:inline-block;margin-top:3px;padding:1px 8px;border-radius:99px;font:800 .62rem var(--f);letter-spacing:.04em}
+.ur .bd.on{background:#dff3e5;color:#146c2e}.ur .bd.off{background:#fde8ed;color:#b3123a}.ur .bd.p{background:#fde7b0;color:#8a5a00}
+.ur .st.dim{opacity:.35}
+.ur.wait{opacity:.6}
+.ur button:disabled{cursor:default}
 .shake{animation:shk .4s}
 @keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @media(max-width:760px){
@@ -676,7 +680,7 @@ body{overflow-x:clip}
 
 <div id="vpend" hidden>
 <h3 class="gh3">Registro recibido</h3>
-<div class="gtxt">Tu cuenta quedó <b>pendiente de aprobación</b>. Solicita a tu supervisor que active tu cuenta y, cuando te confirme, inicia sesión con tu DNI y tu clave.</div>
+<div class="gtxt">Tu cuenta quedó <b>pendiente de aprobación</b>. Pídele al Capacitador(a) de tu sede que active tu cuenta y, cuando te confirme, inicia sesión con tu DNI y tu clave.</div>
 <div class="glinks"><button type="button" class="glink" data-v="login">← Volver a iniciar sesión</button></div>
 </div>
 
@@ -1001,32 +1005,39 @@ if(gate){
       const sm=document.createElement("small");sm.textContent=(u.estado==="pendiente"?"PENDIENTE · ":"")+"DNI "+u.dni+(u.fecha?" · "+u.fecha.slice(0,10):"");
       nm.append(b,sm);
       const pend=u.estado==="pendiente";
-      const st=document.createElement("button");st.type="button";
-      st.className=pend?"st ap":"st "+(u.activo?"on":"off");
-      st.textContent=pend?"Aprobar":(u.activo?"Activo: SÍ":"Activo: NO");
-      st.title=pend?"Aprobar la cuenta para que pueda ingresar":"Cambiar si puede ingresar";
-      st.addEventListener("click",()=>{st.disabled=true;mmsg("");
-        const body=pend?{accion:"usuario_aprobar",clave:MK,dni:u.dni}:{accion:"usuario_estado",clave:MK,dni:u.dni,activo:u.activo?"NO":"SI"};
+      const badge=document.createElement("span");badge.className="bd "+(pend?"p":(u.activo?"on":"off"));
+      badge.textContent=pend?"PENDIENTE":(u.activo?"ACTIVO":"INACTIVO");
+      nm.appendChild(badge);
+      const nombre=(u.apellidos+" "+u.nombres).trim();
+      const accion=(btn,txt,body,ok,aplicar)=>{
+        const orig=btn.textContent;
+        row.querySelectorAll("button").forEach(x=>x.disabled=true);
+        btn.textContent="Un momento…";row.classList.add("wait");mmsg(txt+" a "+nombre+"…");
         api(body).then(r=>{
-          if(!r.ok)return mmsg(r.error||"Error",true);
-          u.activo=r.activo;u.estado=r.estado||(r.activo?"activo":"inactivo");pintar();
-          mmsg(b.textContent+(pend?": cuenta aprobada, ya puede ingresar.":(u.activo?": ahora puede ingresar.":": ya no puede ingresar.")));
-        }).catch(x=>mmsg(errTxt(x),true)).finally(()=>{st.disabled=false})});
-      let rj=null;
-      if(pend){rj=document.createElement("button");rj.type="button";rj.className="st off";rj.textContent="Inactivo";rj.title="Dejar la cuenta inactiva (no podrá ingresar)";
-        rj.addEventListener("click",()=>{rj.disabled=true;mmsg("");
-          api({accion:"usuario_estado",clave:MK,dni:u.dni,activo:"NO"}).then(r=>{
-            if(!r.ok)return mmsg(r.error||"Error",true);
-            u.activo=false;u.estado="inactivo";pintar();mmsg(b.textContent+": quedó inactivo.");
-          }).catch(x=>mmsg(errTxt(x),true)).finally(()=>{rj.disabled=false})})}
+          if(!r.ok){mmsg(r.error||"Error",true);btn.textContent=orig;return}
+          aplicar(r);pintar();mmsg("✔ "+nombre+": "+ok);
+        }).catch(x=>{mmsg(errTxt(x),true);btn.textContent=orig}).finally(()=>{row.classList.remove("wait");row.querySelectorAll("button").forEach(x=>x.disabled=false)});
+      };
+      const bAct=document.createElement("button");bAct.type="button";bAct.className="st on";
+      const bDes=document.createElement("button");bDes.type="button";bDes.className="st off";
+      if(pend){
+        bAct.textContent="Aprobar";bAct.title="Aprobar la cuenta para que pueda ingresar";
+        bDes.textContent="Rechazar";bDes.title="Dejar la cuenta inactiva";
+        bAct.addEventListener("click",()=>accion(bAct,"Aprobando",{accion:"usuario_aprobar",clave:MK,dni:u.dni},"cuenta aprobada, ya puede ingresar.",()=>{u.activo=true;u.estado="activo"}));
+      }else{
+        bAct.textContent="Activar";bAct.title="Permitir que ingrese";
+        bDes.textContent="Desactivar";bDes.title="No permitir que ingrese";
+        if(u.activo)bAct.disabled=true;else bDes.disabled=true;
+        bAct.classList.toggle("dim",u.activo);bDes.classList.toggle("dim",!u.activo);
+        bAct.addEventListener("click",()=>accion(bAct,"Activando",{accion:"usuario_estado",clave:MK,dni:u.dni,activo:"SI"},"ahora puede ingresar.",()=>{u.activo=true;u.estado="activo"}));
+      }
+      bDes.addEventListener("click",()=>accion(bDes,pend?"Rechazando":"Desactivando",{accion:"usuario_estado",clave:MK,dni:u.dni,activo:"NO"},"ya no puede ingresar.",()=>{u.activo=false;u.estado="inactivo"}));
       const rs=document.createElement("button");rs.type="button";rs.textContent="Resetear";rs.title="Restablecer la clave a la clave por defecto";
       rs.addEventListener("click",()=>{
-        if(!confirm("¿Restablecer la clave de "+b.textContent+" (DNI "+u.dni+") a la clave por defecto?"))return;
-        rs.disabled=true;mmsg("");
-        api({accion:"usuario_reset",clave:MK,dni:u.dni}).then(r=>{
-          mmsg(r.ok?"Clave de "+b.textContent+" restablecida a la clave por defecto.":(r.error||"Error"),!r.ok);
-        }).catch(x=>mmsg(errTxt(x),true)).finally(()=>{rs.disabled=false})});
-      rj?row.append(nm,st,rj,rs):row.append(nm,st,rs);mli.appendChild(row);
+        if(!confirm("¿Restablecer la clave de "+nombre+" (DNI "+u.dni+") a la clave por defecto?"))return;
+        accion(rs,"Reseteando la clave de",{accion:"usuario_reset",clave:MK,dni:u.dni},"clave restablecida a la clave por defecto.",()=>{});
+      });
+            row.append(nm,bAct,bDes,rs);mli.appendChild(row);
     });
   }
 }else{
