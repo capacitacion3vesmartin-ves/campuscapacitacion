@@ -17,6 +17,21 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 header h1{margin:0;font-size:1.25rem;font-weight:800;color:var(--hg);line-height:1.05;letter-spacing:-.01em}
 header h1 span{color:var(--o)}
 header img{height:34px;display:block}
+.lw{position:fixed;left:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.lo{width:44px;height:44px;padding:0;display:grid;place-items:center;border:1.5px solid var(--bd);border-radius:50%;background:var(--card);color:var(--hg);cursor:pointer;box-shadow:0 8px 18px -10px rgba(0,0,0,.45);transition:transform .15s,border-color .15s,color .15s}
+.lo svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lo:hover,.lo[aria-expanded="true"]{border-color:var(--o);color:var(--o)}
+.lo:active{transform:scale(.94)}
+.lo:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+.lp{width:min(260px,calc(100vw - 24px));padding:14px;border:1.5px solid var(--bd);border-radius:16px;background:var(--card);color:var(--tx);box-shadow:0 18px 36px -14px rgba(0,0,0,.4);animation:lpi .18s ease}
+.lp[hidden]{display:none}
+.lp b{display:block;font-size:.95rem;font-weight:800;color:var(--hg)}
+.lp p{margin:6px 0 12px;font-size:.78rem;line-height:1.4;color:var(--mu)}
+.lb{display:flex;gap:8px}
+.lb button{flex:1;padding:9px 8px;border-radius:10px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font:700 .76rem var(--f);cursor:pointer}
+.lb #lyes{background:var(--o);border-color:var(--o);color:#fff}
+@keyframes lpi{from{opacity:0;transform:translateY(8px)}}
+@media(min-width:1024px){.lw{left:24px;bottom:24px}}
 main{max-width:760px;margin:0 auto;padding:16px 5vw 0}
 .sbar{display:flex;gap:10px;align-items:stretch}
 .search{position:relative;flex:1;min-width:0}
@@ -194,6 +209,10 @@ body.locked{overflow:hidden}
 .ur .st.on{background:var(--g);border-color:var(--g);color:#fff}
 .ur .st.off{background:#fde8ed;border-color:#f3b4c3;color:#b3123a}
 .ur.inact .un{opacity:.55}
+.ur{flex-wrap:wrap}
+.ur .un{flex:1 1 150px}
+.ur.pend{background:#fff7e0;border-radius:10px;padding-left:8px;padding-right:8px}
+.ur .st.ap{background:#f59e0b;border-color:#f59e0b;color:#fff}
 .shake{animation:shk .4s}
 @keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @media(max-width:760px){
@@ -655,6 +674,12 @@ body{overflow-x:clip}
 <div class="glinks"><button type="button" class="glink" data-v="login">← Volver a iniciar sesión</button></div>
 </form>
 
+<div id="vpend" hidden>
+<h3 class="gh3">Registro recibido</h3>
+<div class="gtxt">Tu cuenta quedó <b>pendiente de aprobación</b>. Solicita a tu supervisor que active tu cuenta y, cuando te confirme, inicia sesión con tu DNI y tu clave.</div>
+<div class="glinks"><button type="button" class="glink" data-v="login">← Volver a iniciar sesión</button></div>
+</div>
+
 <div id="volv" hidden>
 <h3 class="gh3">¿Olvidaste tu contraseña?</h3>
 <div class="gtxt">Escríbele al Equipo de Capacitación por WhatsApp con tu DNI. Ellos restablecerán tu clave a la clave por defecto y luego podrás ingresar con ella.</div>
@@ -683,7 +708,7 @@ body{overflow-x:clip}
 <div id="mme0" style="min-height:1.2em;margin-top:8px;font-size:.82rem;font-weight:600;color:#d4143f"></div>
 </div></div>
 </div>
-<script>try{var _r=localStorage.getItem("campus_rec");if(sessionStorage.getItem("ok")=="1"||_r){if(_r)sessionStorage.setItem("ok","1");document.getElementById("gate").remove();document.body.classList.remove("locked")}}catch(e){}</script>
+
 <header><div><h1>Campus <span>Capacitación</span></h1></div><nav>
   <button data-go="top"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Inicio</button>
   <button data-go="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Buscar</button>
@@ -691,6 +716,7 @@ body{overflow-x:clip}
   <button data-open="escuela"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5-10-5zM6 11v5c3 2 9 2 12 0v-5"/></svg>Escuela de Entrenamiento</button>
   <button data-u="https://capacitacion3vesmartin-ves.github.io/resultadosconcursodeconocimientosmartin/"><svg viewBox="0 0 24 24"><path d="M8 4h8v3H8zM6 5H5v16h14V5h-1M9 12h6M9 16h6"/></svg>Evaluaciones generales</button>
 </nav><img src="data:image/png;base64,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" alt="Martin"></header>
+<div class="lw" id="lw"><div class="lp" id="lp" role="alertdialog" aria-labelledby="lpt" hidden><b id="lpt">¿Cerrar sesión?</b><p>Saldrás del campus y tendrás que identificarte de nuevo para volver a entrar.</p><div class="lb"><button type="button" id="lno">Cancelar</button><button type="button" id="lyes">Cerrar sesión</button></div></div><button class="lo" id="lo" type="button" aria-label="Cerrar sesión" aria-expanded="false" aria-controls="lp" title="Cerrar sesión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div>
 <section class="hero"><div class="hero-in"><div class="hero-tag"><span class="ht-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 5 6 5c2.2 0 3.6 1.2 4.5 2.6h3C14.4 6.2 15.8 5 18 5c3.3 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z"/></svg></span><span class="ht-tx"><small>Plataforma creada con mucho cariño</small><b>por parte del Equipo de Capacitación</b></span></div><h2>Aprende, practica y asesora con confianza</h2><p>Calculadores, consulta de productos, clases, diapositivas, evaluaciones y mucho más en un solo lugar.</p><img class="hero-img" src="https://drive.google.com/thumbnail?id=1F1UkNtCeInV3qwJUuDHN9tmL-Svlatzd&sz=w1000" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div></section>
 <main id="top">
   <div class="sbox"><div class="sbar"><div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar…" autocomplete="off"></div><button class="tbtn" id="theme" type="button" aria-label="Cambiar entre modo claro y oscuro"></button><div class="mwrap" id="mwrap"><button class="tbtn mbtn" id="mbtn" type="button" aria-label="Sonido" aria-expanded="false" aria-controls="mpanel"></button><div class="mpanel" id="mpanel" hidden><button id="mmute" type="button" aria-label="Silenciar o activar sonido"></button><input id="mvol" type="range" min="0" max="1" step="0.01" value="0.15" aria-label="Volumen de la música"><span id="mpct">15%</span></div></div></div>
@@ -908,15 +934,16 @@ const errTxt=x=>x instanceof TypeError?"No hay conexión. Inténtalo de nuevo.":
 if(gate){
   gate.querySelector(".glogo").src=document.querySelector("header img").src;
   const gerr=$("gerr"),gbox=$("gbox");let busy=false;
-  const V={login:$("vlogin"),reg:$("vreg"),olv:$("volv")};
+  const V={login:$("vlogin"),reg:$("vreg"),olv:$("volv"),pend:$("vpend")};
   const msg=(t,ok)=>{gerr.textContent=t||"";gerr.className=ok?"ok":""};
   const bad=t=>{msg(t);gbox.classList.remove("shake");void gbox.offsetWidth;gbox.classList.add("shake")};
   const show=v=>{for(const k in V)V[k].hidden=k!==v;msg("");if(matchMedia("(hover:hover)").matches){const i=V[v].querySelector("input");i&&i.focus()}};
   gate.querySelectorAll("[data-v]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.v)));
   ["gdni","rdni"].forEach(id=>$(id).addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,8)}));
+  try{const rd=localStorage.getItem("campus_rec");if(rd){$("gdni").value=rd;$("gpass").value=localStorage.getItem("campus_pw")||"";$("grec").checked=true}}catch(e){}
   const work=(btn,txt,on)=>{busy=on;btn.disabled=on;btn.textContent=on?"Un momento…":txt};
-  const entrar=(r,rec)=>{
-    try{sessionStorage.setItem("ok","1");sessionStorage.setItem("dni",r.dni);rec?localStorage.setItem("campus_rec",r.dni):localStorage.removeItem("campus_rec")}catch(x){}
+  const entrar=(r,rec,pw)=>{
+    try{sessionStorage.setItem("dni",r.dni);if(rec){localStorage.setItem("campus_rec",r.dni);localStorage.setItem("campus_pw",pw||"")}else{localStorage.removeItem("campus_rec");localStorage.removeItem("campus_pw")}}catch(x){}
     document.body.classList.remove("locked");gate.classList.add("out");setTimeout(()=>gate.remove(),450);play();
   };
   V.login.addEventListener("submit",e=>{
@@ -925,7 +952,7 @@ if(gate){
     if(!/^\d{8}$/.test(dni))return bad("Escribe tu DNI de 8 dígitos.");
     if(!pass)return bad("Escribe tu clave.");
     msg("");work(btn,"Iniciar sesión",true);
-    api({accion:"login",dni,pass}).then(r=>{if(r.ok)entrar(r,$("grec").checked);else bad(r.error||"No se pudo iniciar sesión.")})
+    api({accion:"login",dni,pass}).then(r=>{if(r.ok)entrar(r,$("grec").checked,pass);else if(r.pendiente){show("pend")}else bad(r.error||"No se pudo iniciar sesión.")})
       .catch(x=>bad(errTxt(x))).finally(()=>work(btn,"Iniciar sesión",false));
   });
   V.reg.addEventListener("submit",e=>{
@@ -938,7 +965,7 @@ if(gate){
     msg("");work(btn,"Registrarme",true);
     api({accion:"registro",dni,nombres,apellidos,pass}).then(r=>{
       if(!r.ok)return bad(r.error||"No se pudo registrar.");
-      V.reg.reset();show("login");$("gdni").value=dni;$("gpass").value="";msg("¡Registro exitoso! Ya puedes iniciar sesión.",true);
+      V.reg.reset();$("gdni").value=dni;$("gpass").value="";show("pend");
     }).catch(x=>bad(errTxt(x))).finally(()=>work(btn,"Registrarme",false));
   });
 
@@ -963,23 +990,35 @@ if(gate){
   $("mq").addEventListener("input",()=>pintar());
   function pintar(){
     const q=$("mq").value.trim().toLowerCase();
-    const l=US.filter(u=>!q||(u.dni+" "+u.nombres+" "+u.apellidos).toLowerCase().includes(q));
-    $("mcnt").textContent=US.length+" usuarios · "+US.filter(u=>u.activo).length+" activos"+(q?" · "+l.length+" resultados":"");
+    const l=US.filter(u=>!q||(u.dni+" "+u.nombres+" "+u.apellidos).toLowerCase().includes(q)).sort((a,b)=>(b.estado==="pendiente")-(a.estado==="pendiente"));
+    $("mcnt").textContent=US.length+" usuarios · "+US.filter(u=>u.activo).length+" activos · "+US.filter(u=>u.estado==="pendiente").length+" pendientes"+(q?" · "+l.length+" resultados":"");
     mli.textContent="";
     if(!l.length){const p=document.createElement("p");p.className="mcnt";p.style.padding="12px 2px";p.textContent="No hay usuarios.";mli.appendChild(p);return}
     l.forEach(u=>{
-      const row=document.createElement("div");row.className="ur"+(u.activo?"":" inact");
+      const row=document.createElement("div");row.className="ur"+(u.estado==="pendiente"?" pend":(u.activo?"":" inact"));
       const nm=document.createElement("div");nm.className="un";
       const b=document.createElement("b");b.textContent=(u.apellidos+" "+u.nombres).trim();
-      const sm=document.createElement("small");sm.textContent="DNI "+u.dni+(u.fecha?" · "+u.fecha.slice(0,10):"");
+      const sm=document.createElement("small");sm.textContent=(u.estado==="pendiente"?"PENDIENTE · ":"")+"DNI "+u.dni+(u.fecha?" · "+u.fecha.slice(0,10):"");
       nm.append(b,sm);
-      const st=document.createElement("button");st.type="button";st.className="st "+(u.activo?"on":"off");st.textContent=u.activo?"Activo: SÍ":"Activo: NO";
-      st.title="Cambiar si puede ingresar";
+      const pend=u.estado==="pendiente";
+      const st=document.createElement("button");st.type="button";
+      st.className=pend?"st ap":"st "+(u.activo?"on":"off");
+      st.textContent=pend?"Aprobar":(u.activo?"Activo: SÍ":"Activo: NO");
+      st.title=pend?"Aprobar la cuenta para que pueda ingresar":"Cambiar si puede ingresar";
       st.addEventListener("click",()=>{st.disabled=true;mmsg("");
-        api({accion:"usuario_estado",clave:MK,dni:u.dni,activo:u.activo?"NO":"SI"}).then(r=>{
+        const body=pend?{accion:"usuario_aprobar",clave:MK,dni:u.dni}:{accion:"usuario_estado",clave:MK,dni:u.dni,activo:u.activo?"NO":"SI"};
+        api(body).then(r=>{
           if(!r.ok)return mmsg(r.error||"Error",true);
-          u.activo=r.activo;pintar();mmsg(b.textContent+": "+(u.activo?"ahora puede ingresar.":"ya no puede ingresar."));
+          u.activo=r.activo;u.estado=r.estado||(r.activo?"activo":"inactivo");pintar();
+          mmsg(b.textContent+(pend?": cuenta aprobada, ya puede ingresar.":(u.activo?": ahora puede ingresar.":": ya no puede ingresar.")));
         }).catch(x=>mmsg(errTxt(x),true)).finally(()=>{st.disabled=false})});
+      let rj=null;
+      if(pend){rj=document.createElement("button");rj.type="button";rj.className="st off";rj.textContent="Inactivo";rj.title="Dejar la cuenta inactiva (no podrá ingresar)";
+        rj.addEventListener("click",()=>{rj.disabled=true;mmsg("");
+          api({accion:"usuario_estado",clave:MK,dni:u.dni,activo:"NO"}).then(r=>{
+            if(!r.ok)return mmsg(r.error||"Error",true);
+            u.activo=false;u.estado="inactivo";pintar();mmsg(b.textContent+": quedó inactivo.");
+          }).catch(x=>mmsg(errTxt(x),true)).finally(()=>{rj.disabled=false})})}
       const rs=document.createElement("button");rs.type="button";rs.textContent="Resetear";rs.title="Restablecer la clave a la clave por defecto";
       rs.addEventListener("click",()=>{
         if(!confirm("¿Restablecer la clave de "+b.textContent+" (DNI "+u.dni+") a la clave por defecto?"))return;
@@ -987,7 +1026,7 @@ if(gate){
         api({accion:"usuario_reset",clave:MK,dni:u.dni}).then(r=>{
           mmsg(r.ok?"Clave de "+b.textContent+" restablecida a la clave por defecto.":(r.error||"Error"),!r.ok);
         }).catch(x=>mmsg(errTxt(x),true)).finally(()=>{rs.disabled=false})});
-      row.append(nm,st,rs);mli.appendChild(row);
+      rj?row.append(nm,st,rj,rs):row.append(nm,st,rs);mli.appendChild(row);
     });
   }
 }else{
@@ -1053,6 +1092,15 @@ $("lx").addEventListener("click",loveClose);$("lcx").addEventListener("click",lo
 love.addEventListener("click",e=>{if(e.target===love)loveClose()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!love.hidden)loveClose()});
 
+const lo=$("lo"),lp=$("lp");
+if(lo&&lp){
+  const lpSet=v=>{lp.hidden=!v;lo.setAttribute("aria-expanded",v?"true":"false");if(v)$("lno").focus()};
+  lo.addEventListener("click",()=>lpSet(lp.hidden));
+  $("lno").addEventListener("click",()=>{lpSet(false);lo.focus()});
+  $("lyes").addEventListener("click",()=>{try{sessionStorage.removeItem("ok");sessionStorage.removeItem("dni")}catch(e){}location.reload()});
+  document.addEventListener("click",e=>{if(!lp.hidden&&!$("lw").contains(e.target))lpSet(false)});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!lp.hidden)lpSet(false)});
+}
 /* ===== Conexión con la hoja maestra (campus-config.js) ===== */
 /* FORZAR=false: todo se maneja desde la hoja. Si pones true, Capacitación de ingreso, Escuela de entrenamiento y los WhatsApp se toman de este archivo. */
 const FORZAR=false,FIJO={ingreso:SEC.ingreso,escuela:SEC.escuela},CONTACTOS_FIJO=CONTACTOS;
