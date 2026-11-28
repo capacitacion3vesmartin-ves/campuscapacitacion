@@ -246,7 +246,50 @@
     '.cm-ra{display:flex;gap:4px;flex:none}.cm-ra button{border:1.5px solid var(--bd,#e0e7e1);background:var(--card,#fff);color:var(--tx,#17261d);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:.85rem}',
     '.cm-form{display:grid;gap:8px;padding:12px;border:1.5px solid var(--o,#f07d00);border-radius:12px}',
     '.cm-bar{position:sticky;bottom:0;background:var(--card,#fff);border-top:1px solid var(--bd,#e0e7e1);padding:8px 18px;border-radius:0 0 20px 20px}',
-    '.cm-bar .cm-msg{min-height:1.3em}'
+    '.cm-bar .cm-msg{min-height:1.3em}',
+    '#campus-master [hidden]{display:none!important}',
+    '.cm-box.cm-wide{max-width:1080px;height:min(780px,92vh);display:flex;flex-direction:column;overflow:hidden}',
+    '.cm-wide .cm-h{flex:none;position:static}',
+    '.cm-h small{display:block;font-size:.72rem;font-weight:500;opacity:.92;margin-top:1px}',
+    '.cm-wrap{flex:1;min-height:0;display:grid;grid-template-columns:232px minmax(0,1fr)}',
+    '.cm-nav{overflow:auto;padding:12px 10px 16px;background:rgba(0,150,63,.05);border-right:1px solid var(--bd,#e0e7e1)}',
+    '.cm-ng{margin:14px 8px 4px;font-size:.66rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mu,#66756b)}',
+    '.cm-ng:first-child{margin-top:2px}',
+    '.cm-nav button.cm-nv{display:flex;align-items:center;gap:9px;width:100%;box-sizing:border-box;padding:9px 10px;margin:2px 0;border:0;border-radius:11px;background:transparent;color:var(--tx,#17261d);font:600 .85rem var(--f,system-ui);text-align:left;cursor:pointer}',
+    '.cm-nv:hover{background:rgba(0,150,63,.1)}',
+    '.cm-nv.on{background:var(--o,#f07d00);color:#fff;box-shadow:0 6px 14px -8px rgba(240,125,0,.9)}',
+    '.cm-ico{flex:none;width:22px;text-align:center}',
+    '.cm-nt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '.cm-bd{flex:none;min-width:20px;padding:1px 6px;border-radius:999px;background:rgba(0,0,0,.08);font-size:.7rem;text-align:center}',
+    '.cm-bd:empty{display:none}.cm-nv.on .cm-bd{background:rgba(255,255,255,.28)}',
+    '.cm-nv.dirty::after{content:"";width:8px;height:8px;border-radius:50%;background:#e0a100;flex:none}',
+    '.cm-main{overflow:auto;min-height:0;padding:18px 22px 26px;align-content:start}',
+    '.cm-pane{display:grid;gap:14px;align-content:start}.cm-pane[hidden]{display:none}',
+    '.cm-ph h3{margin:0;font-size:1.15rem}.cm-ph p{margin:3px 0 0;font-size:.82rem;color:var(--mu,#66756b)}',
+    '.cm-phr{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}',
+    '.cm-b .cm-phr button.cm-btn{flex:none;min-width:0;padding:9px 16px}',
+    '.cm-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}',
+    '.cm-card{display:grid;gap:8px;padding:14px;border:1.5px solid var(--bd,#e0e7e1);border-radius:14px;background:var(--card,#fff);align-content:start}',
+    '.cm-card h4{margin:0}.cm-span{grid-column:1/-1}.cm-sec h4{margin:0 0 4px}',
+    '.cm-f{display:grid;gap:4px;align-content:start}',
+    '.cm-b input.chg,.cm-b textarea.chg{border-color:var(--o,#f07d00)!important;background:rgba(240,125,0,.07)!important}',
+    '.cm-sticky{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1.5px solid var(--bd,#e0e7e1);border-radius:14px;background:var(--card,#fff);box-shadow:0 -10px 20px -14px rgba(0,0,0,.35)}',
+    '.cm-b .cm-sticky button.cm-btn{flex:none;min-width:150px}',
+    '.cm-tools{display:flex;gap:10px;flex-wrap:wrap}.cm-tools input{flex:1;min-width:180px}.cm-b .cm-tools select{flex:none;width:auto;max-width:240px}',
+    '.cm-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}',
+    '.cm-list{display:grid;gap:7px;align-content:start}.cm-cnt{margin:0;font-size:.74rem;color:var(--mu,#66756b)}',
+    '.cm-fcol{position:sticky;top:0}.cm-fcol .cm-form{max-height:calc(min(780px,92vh) - 220px);overflow:auto}',
+    '.cm-form>.cm-row:last-child{position:sticky;bottom:-12px;margin:0 -12px -12px;padding:10px 12px;background:var(--card,#fff);border-top:1px solid var(--bd,#e0e7e1);border-radius:0 0 12px 12px}',
+    '.cm-empty{display:grid;gap:4px;padding:24px 16px;border:1.5px dashed var(--bd,#e0e7e1);border-radius:14px;text-align:center;font-size:.82rem;color:var(--mu,#66756b)}.cm-empty b{color:var(--tx,#17261d)}',
+    '.cm-r{cursor:pointer}.cm-r:hover{border-color:var(--g,#00963f)}.cm-r.sel{border-color:var(--o,#f07d00);background:rgba(240,125,0,.07)}.cm-rt b{white-space:nowrap}',
+    '.cm-pill{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:rgba(0,0,0,.08);font-size:.62rem;font-weight:700;vertical-align:middle}',
+    '.cm-prv{max-width:220px;max-height:140px;border-radius:12px;border:1.5px solid var(--bd,#e0e7e1);object-fit:contain}',
+    '.cm-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}',
+    '.cm-th{display:grid;gap:4px;padding:6px;border:1.5px solid var(--bd,#e0e7e1);border-radius:12px;background:var(--card,#fff);cursor:pointer;font:600 .68rem var(--f,system-ui);color:var(--tx,#17261d);text-align:center}.cm-th:hover{border-color:var(--o,#f07d00)}',
+    '.cm-th img{width:100%;height:76px;object-fit:cover;border-radius:8px;background:rgba(0,0,0,.05)}.cm-th span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '.cm-wide .cm-bar{flex:none;position:static;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;border-radius:0}',
+    '.cm-bar .cm-msg{flex:1;min-width:0}.cm-bar .cm-row{flex:none;flex-wrap:nowrap}.cm-b.cm-bar button.cm-btn{flex:none;min-width:0;padding:8px 12px}',
+    '@media (max-width:760px){#campus-master{padding:0}.cm-box.cm-wide{max-width:100%;height:100%;border-radius:0}.cm-wide .cm-h{border-radius:0}.cm-wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.cm-nav{display:flex;gap:6px;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--bd,#e0e7e1)}.cm-ng{display:none}.cm-nav button.cm-nv{flex:none;width:auto;margin:0}.cm-bd{display:none}.cm-main{padding:14px 14px 22px}.cm-g2,.cm-split{grid-template-columns:minmax(0,1fr)}.cm-fcol{position:static}.cm-fcol .cm-form{max-height:none}.cm-wide .cm-bar{padding:8px 12px}.cm-b.cm-bar button.cm-btn{padding:8px 9px;font-size:.76rem}}'
   ].join('\n');
 
   function $(id) { return document.getElementById(id); }
@@ -667,9 +710,9 @@
       .then(function (r) { return r.json(); })
       .then(function (j) { if (!j.ok) throw new Error(j.error || 'Error'); return j; });
   }
-  function modal(html) {
+  function modal(html, cls) {
     var viejo = $('campus-master'); if (viejo) viejo.remove();
-    var ov = document.createElement('div'); ov.id = 'campus-master'; ov.innerHTML = '<div class="cm-box">' + html + '</div>';
+    var ov = document.createElement('div'); ov.id = 'campus-master'; ov.innerHTML = '<div class="cm-box' + (cls ? ' ' + cls : '') + '">' + html + '</div>';
     ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
     document.body.appendChild(ov); return ov;
   }
@@ -751,45 +794,72 @@
       temas.map(function (t) { return '<option value="' + esc(t.id) + '">' + esc(t.nombre || t.id) + '</option>'; }).join('');
     var optsFrase = '<option value="todos">Para todos los días</option>' +
       temas.map(function (t) { return '<option value="' + esc(t.id) + '">Solo ' + esc(t.nombre || t.id) + '</option>'; }).join('');
-    var optsHoja = HOJAS.map(function (h) { return '<option value="' + h[0] + '">' + esc(h[1]) + '</option>'; }).join('');
     var ahora = resolverTema(d, new Date());
-    var ajustes = AJ.map(function (a) {
-      var ayuda = (d.config_ayuda || {})[a[0]] || '';
-      return '<label for="cm-a-' + a[0] + '">' + esc(a[1]) + '</label><input type="text" id="cm-a-' + a[0] + '" data-k="' + a[0] + '"' +
-        (IMGK[a[0]] ? ' list="cm-imgs"' : '') + ' value="' + esc(cfg[a[0]] || '') + '">' + (ayuda ? '<small class="cm-h2">' + esc(ayuda) + '</small>' : '');
+    var HNOM = { Frases: 'Frases del corazón', Enlaces: 'Botones', Secciones: 'Secciones', Calculadoras: 'Calculadoras', Contactos: 'Contactos de WhatsApp', Avisos: 'Avisos', Temas: 'Temas festivos' };
+    var HDESC = {
+      Frases: 'Las frases del botón del corazón: agrega, edita, oculta o programa por tema.',
+      Enlaces: 'Los botones de cada sección: ocultar, agregar, editar y reordenar.',
+      Secciones: 'Títulos, orden y visibilidad de cada sección del campus.',
+      Calculadoras: 'Nombres, imágenes y orden de las calculadoras.',
+      Contactos: 'Asesores y enlaces de contacto de WhatsApp.',
+      Avisos: 'Mensaje superior con fecha de inicio y fin.',
+      Temas: 'Temas festivos: programa de cuándo a cuándo se activan.'
+    };
+    var NAV = [
+      ['Apariencia', [['tema', '🎨', 'Tema y animaciones'], ['textos', '✏️', 'Textos del campus'], ['imgs', '🖼️', 'Imágenes']]],
+      ['Contenido', [['h:Frases', '♥', 'Frases del corazón'], ['h:Enlaces', '🔗', 'Botones'], ['h:Secciones', '▦', 'Secciones'], ['h:Calculadoras', '🧮', 'Calculadoras'],
+        ['h:Contactos', '💬', 'Contactos de WhatsApp'], ['h:Avisos', '🔔', 'Avisos'], ['h:Temas', '🎄', 'Temas festivos']]],
+      ['Seguridad', [['claves', '🔑', 'Claves']]]
+    ];
+    var navHtml = NAV.map(function (g) {
+      return '<div class="cm-ng">' + esc(g[0]) + '</div>' + g[1].map(function (i) {
+        return '<button type="button" class="cm-nv" data-p="' + i[0] + '"><span class="cm-ico">' + i[1] + '</span><span class="cm-nt">' + esc(i[2]) + '</span><span class="cm-bd" data-bd="' + i[0] + '"></span></button>';
+      }).join('');
     }).join('');
+    var AGR = [
+      ['Banner de inicio', ['hero_etiqueta', 'hero_titulo', 'hero_subtitulo', 'hero_imagen', 'logo_imagen']],
+      ['Pantalla del PIN', ['gate_titulo', 'gate_texto']],
+      ['Títulos del inicio', ['titulo_tienda', 'titulo_formacion', 'mas_texto_1', 'mas_texto_2', 'calc_pie']],
+      ['Pie de página', ['footer_titulo', 'footer_sedes']],
+      ['Música', ['musica_url', 'volumen_inicial']]
+    ];
+    function ajCampo(k) {
+      var a = AJ.filter(function (x) { return x[0] === k; })[0] || [k, k];
+      var ayuda = (d.config_ayuda || {})[k] || '';
+      return '<div class="cm-f"><label for="cm-a-' + k + '">' + esc(a[1]) + '</label><input type="text" id="cm-a-' + k + '" data-k="' + k + '"' +
+        (IMGK[k] ? ' list="cm-imgs"' : '') + ' value="' + esc(cfg[k] || '') + '">' + (ayuda ? '<small class="cm-h2">' + esc(ayuda) + '</small>' : '') + '</div>';
+    }
+    var textosHtml = AGR.map(function (g) {
+      return '<div class="cm-card cm-sec"><h4>' + esc(g[0]) + '</h4><div class="cm-g2">' + g[1].map(ajCampo).join('') + '</div></div>';
+    }).join('');
+    var paneTema = '<section class="cm-pane" data-pane="tema"><div class="cm-ph"><h3>Tema, animaciones y mantenimiento</h3><p>Cambia el aspecto del campus para todos, o pruébalo primero solo en tu pantalla.</p></div>' +
+      '<p class="cm-st">Tema ahora: <b>' + esc(ahora ? ahora.nombre : 'ninguno') + '</b>' + (prev ? ' (vista previa)' : '') + '</p>' +
+      '<div class="cm-g2"><div class="cm-card"><h4>Tema</h4><select id="cm-tema">' + opts + '</select><small class="cm-h2">«Automático» sigue las fechas de los temas festivos.</small></div>' +
+      '<div class="cm-card"><h4>Animaciones</h4><label class="cm-sw"><input type="checkbox" id="cm-anim"> Animaciones encendidas</label><label for="cm-int">Intensidad: <span id="cm-iv"></span></label><input id="cm-int" type="range" min="30" max="150" step="10"></div>' +
+      '<div class="cm-card cm-span"><h4>Mantenimiento</h4><label class="cm-sw"><input type="checkbox" id="cm-mt"> Pantalla de mantenimiento (tú sigues entrando)</label><input id="cm-mm" type="text" placeholder="Mensaje de mantenimiento" value="' + esc(cfg.mantenimiento_mensaje || '') + '"></div></div>' +
+      '<div class="cm-row"><button class="cm-btn" id="cm-prev" type="button">Probar en mi pantalla</button><button class="cm-btn cm-pri" id="cm-pub" type="button">Publicar para todos</button></div></section>';
+    var paneTextos = '<section class="cm-pane" data-pane="textos" hidden><div class="cm-ph"><h3>Textos del campus</h3><p>Banner, pantalla del PIN, títulos, pie de página y música. Los campos que cambies se marcan en naranja hasta que los guardes.</p></div>' +
+      textosHtml + '<div class="cm-sticky"><span class="cm-h2" id="cm-chg" style="margin:0">Sin cambios</span><button class="cm-btn cm-pri" id="cm-as" type="button">Guardar textos</button></div></section>';
+    var paneImgs = '<section class="cm-pane" data-pane="imgs" hidden><div class="cm-ph"><h3>Imágenes</h3><p>Sube imágenes a la carpeta de Drive. Toca una miniatura para copiar su nombre y pegarlo en cualquier campo de imagen.</p></div>' +
+      '<div class="cm-card"><h4>Subir imagen</h4><input id="cm-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><img id="cm-pv" class="cm-prv" alt="" hidden>' +
+      '<label for="cm-uso">Usar la imagen como</label><select id="cm-uso"><option value="">Solo subirla (la uso después)</option><option value="hero">Imagen del banner</option><option value="logo">Logo del campus</option></select>' +
+      '<button class="cm-btn cm-pri" id="cm-up" type="button">Subir a la carpeta de Drive</button></div>' +
+      '<div class="cm-card"><h4>Imágenes en la carpeta</h4><div class="cm-gal" id="cm-gal"></div></div></section>';
+    var paneEd = '<section class="cm-pane" data-pane="ed" hidden><div class="cm-ph cm-phr"><div><h3 id="cm-et"></h3><p id="cm-ep"></p></div><button class="cm-btn cm-pri" id="cm-new" type="button">+ Nuevo</button></div>' +
+      '<div class="cm-card" id="cm-fx" hidden><h4>Cómo cambia la frase</h4><div class="cm-row"><select id="cm-fm" style="flex:1"><option value="dia">Una por día (la misma todo el día)</option><option value="aleatoria">Aleatoria (cambia en cada toque)</option></select><button class="cm-btn" id="cm-fms" type="button">Guardar</button></div>' +
+      '<h4>Agregar una frase rápida</h4><textarea id="cm-fr" rows="2" placeholder="Escribe una frase nueva"></textarea><div class="cm-row"><select id="cm-ft" style="flex:1">' + optsFrase + '</select><button class="cm-btn cm-pri" id="cm-fa" type="button">Agregar</button></div></div>' +
+      '<div class="cm-tools"><input type="text" id="cm-q" placeholder="Buscar en esta lista…" autocomplete="off"><select id="cm-sf" style="display:none"></select></div>' +
+      '<div id="cm-ed" class="cm-split"><div id="cm-lst" class="cm-list"></div><div id="cm-fo" class="cm-fcol"></div></div></section>';
+    var paneClaves = '<section class="cm-pane" data-pane="claves" hidden><div class="cm-ph"><h3>Claves</h3><p>PIN de entrada, clave de simuladores y clave master. Deja vacío lo que no quieras cambiar.</p></div>' +
+      '<div class="cm-g2"><div class="cm-card"><h4>Claves actuales</h4><button class="cm-btn" id="cm-vk" type="button">Ver claves actuales</button><p class="cm-st" id="cm-kv" hidden></p></div>' +
+      '<div class="cm-card"><h4>Cambiar claves</h4><input id="cm-pin" type="text" inputmode="numeric" maxlength="4" placeholder="Nuevo PIN (4 dígitos)"><input id="cm-ck" type="text" placeholder="Nueva clave de simuladores (mín. 4)"><input id="cm-mk" type="text" placeholder="Nueva clave master (mín. 8)"><button class="cm-btn cm-pri" id="cm-sk" type="button">Guardar claves</button></div></div></section>';
 
     var ov = modal(
-      '<div class="cm-h"><b>Panel master</b><button class="cm-x" type="button" aria-label="Cerrar">✕</button></div><div class="cm-b">' +
+      '<div class="cm-h"><div><b>Panel master</b><small>Configura el campus sin tocar la hoja</small></div><button class="cm-x" type="button" aria-label="Cerrar">✕</button></div>' +
+      '<div class="cm-wrap"><div class="cm-nav" role="navigation" aria-label="Secciones del panel">' + navHtml + '</div><div class="cm-main cm-b">' +
       '<datalist id="cm-imgs"></datalist><datalist id="cm-secs"></datalist>' +
-      det('Tema, animaciones y mantenimiento',
-        '<p class="cm-st">Tema ahora: <b>' + esc(ahora ? ahora.nombre : 'ninguno') + '</b>' + (prev ? ' (vista previa)' : '') + '</p>' +
-        '<label for="cm-tema">Tema</label><select id="cm-tema">' + opts + '</select>' +
-        '<label class="cm-sw"><input type="checkbox" id="cm-anim"> Animaciones encendidas</label>' +
-        '<label for="cm-int">Intensidad: <span id="cm-iv"></span></label><input id="cm-int" type="range" min="30" max="150" step="10">' +
-        '<label class="cm-sw"><input type="checkbox" id="cm-mt"> Pantalla de mantenimiento (tú sigues entrando)</label>' +
-        '<input id="cm-mm" type="text" placeholder="Mensaje de mantenimiento" value="' + esc(cfg.mantenimiento_mensaje || '') + '">' +
-        '<div class="cm-row"><button class="cm-btn" id="cm-prev" type="button">Probar en mi pantalla</button><button class="cm-btn cm-pri" id="cm-pub" type="button">Publicar para todos</button></div>', true) +
-      det('Claves',
-        '<div class="cm-row"><button class="cm-btn" id="cm-vk" type="button">Ver claves actuales</button></div><p class="cm-st" id="cm-kv" hidden></p>' +
-        '<input id="cm-pin" type="text" inputmode="numeric" maxlength="4" placeholder="Nuevo PIN (4 dígitos)">' +
-        '<input id="cm-ck" type="text" placeholder="Nueva clave de simuladores (mín. 4)">' +
-        '<input id="cm-mk" type="text" placeholder="Nueva clave master (mín. 8)">' +
-        '<button class="cm-btn cm-pri" id="cm-sk" type="button">Guardar claves</button>') +
-      det('Frase del corazón',
-        '<label for="cm-fm">Cómo cambia la frase</label><div class="cm-row"><select id="cm-fm" style="flex:1"><option value="dia">Una por día (la misma todo el día)</option><option value="aleatoria">Aleatoria (cambia en cada toque)</option></select><button class="cm-btn" id="cm-fms" type="button">Guardar</button></div>' +
-        '<label for="cm-fr">Frase nueva</label><textarea id="cm-fr" rows="3" placeholder="Escribe una frase nueva"></textarea>' +
-        '<div class="cm-row"><select id="cm-ft" style="flex:1">' + optsFrase + '</select><button class="cm-btn cm-pri" id="cm-fa" type="button">Agregar</button></div>' +
-        '<button class="cm-btn" id="cm-fe" type="button">Ver, editar o borrar frases</button>') +
-      det('Secciones, botones y temas festivos',
-        '<select id="cm-hs">' + optsHoja + '</select><select id="cm-sf" style="display:none"></select><div id="cm-ed"></div>').replace('<details class="cm-d"', '<details class="cm-d" id="cm-det-ed"') +
-      det('Textos y ajustes', ajustes + '<button class="cm-btn cm-pri" id="cm-as" type="button">Guardar textos</button>') +
-      det('Imágenes',
-        '<input id="cm-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif">' +
-        '<label for="cm-uso">Usar la imagen como</label><select id="cm-uso"><option value="">Solo subirla (la uso después en la hoja)</option><option value="hero">Imagen del banner</option><option value="logo">Logo del campus</option></select>' +
-        '<button class="cm-btn cm-pri" id="cm-up" type="button">Subir a la carpeta de Drive</button><small class="cm-h2" id="cm-ni"></small>') +
-      '<div class="cm-row" style="margin-top:6px"><button class="cm-btn" id="cm-ref" type="button">Refrescar datos</button><button class="cm-btn" id="cm-hoja" type="button">Abrir la hoja</button></div>' +
-      '</div><div class="cm-bar"><div class="cm-msg" id="cm-m"></div></div>');
+      paneTema + paneTextos + paneImgs + paneEd + paneClaves + '</div></div>' +
+      '<div class="cm-bar cm-b"><div class="cm-msg" id="cm-m"></div><div class="cm-row"><button class="cm-btn" id="cm-ref" type="button">↻ Refrescar datos</button><button class="cm-btn" id="cm-hoja" type="button">Abrir la hoja ↗</button></div></div>', 'cm-wide');
 
     var $$ = function (s) { return ov.querySelector(s); };
     var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
@@ -797,17 +867,26 @@
     var ed = { hoja: 'Frases', id: null, nueva: false };
 
     /* ---- listas auxiliares (nombres de imágenes, ids de secciones) ---- */
+    function badges() {
+      each(ov.querySelectorAll('[data-bd]'), function (el) {
+        var p = el.getAttribute('data-bd'), n = '';
+        if (p.indexOf('h:') === 0) n = String(filas(p.slice(2)).length);
+        else if (p === 'imgs') n = String(Object.keys((DATA && DATA.imagenes) || {}).length);
+        el.textContent = (n === '0') ? '' : n;
+      });
+    }
     function listas() {
-      var im = Object.keys((DATA && DATA.imagenes) || {}).sort();
+      var imgs = (DATA && DATA.imagenes) || {}, im = Object.keys(imgs).sort();
       $$('#cm-imgs').innerHTML = im.map(function (n) { return '<option value="' + esc(n) + '">'; }).join('');
       var ids = ['tienda'].concat(((DATA && DATA.secciones) || []).map(function (s) { return s.id; }));
       $$('#cm-secs').innerHTML = ids.map(function (i) { return '<option value="' + esc(i) + '">'; }).join('');
       var sf = $$('#cm-sf'), v = sf.value;
       sf.innerHTML = '<option value="">Todas las secciones</option>' + ids.map(function (i) { return '<option value="' + esc(i) + '">' + esc(i) + '</option>'; }).join('');
       sf.value = v;
-      $$('#cm-ni').textContent = im.length
-        ? 'Imágenes en la carpeta (' + im.length + '): ' + im.slice(0, 15).join(', ') + (im.length > 15 ? '…' : '')
-        : 'La carpeta aún no tiene imágenes (o falta usar «Compartir carpeta» en el menú de la hoja).';
+      $$('#cm-gal').innerHTML = im.length
+        ? im.map(function (n) { return '<button type="button" class="cm-th" data-n="' + esc(n) + '" title="Clic para copiar el nombre"><img loading="lazy" alt="" src="' + esc(imgs[n]) + '"><span>' + esc(n) + '</span></button>'; }).join('')
+        : '<p class="cm-h2">La carpeta aún no tiene imágenes (o falta usar «Compartir carpeta» en el menú de la hoja).</p>';
+      badges();
     }
 
     /* ---- editor genérico de hojas ---- */
@@ -836,40 +915,49 @@
         cols.map(function (c) { return campo(c, base[c], hoja, !fila); }).join('') +
         '<div class="cm-row"><button class="cm-btn cm-pri" type="button" data-a="save">Guardar</button><button class="cm-btn" type="button" data-a="cancel">Cancelar</button></div></div>';
     }
-    function renderEd() {
-      var box = $$('#cm-ed'), hoja = ed.hoja, sf = $$('#cm-sf');
+    function renderList() {
+      var box = $$('#cm-lst'), hoja = ed.hoja, sf = $$('#cm-sf');
       sf.style.display = hoja === 'Enlaces' ? '' : 'none';
       var filtro = hoja === 'Enlaces' ? sf.value : '';
-      var todas = filas(hoja);
+      var q = $$('#cm-q').value.trim().toLowerCase();
+      var todas = filas(hoja), act = hoja === 'Frases' ? 'activa' : 'activo';
       var lista = todas.filter(function (r) { return !filtro || r.seccion === filtro; });
       if (CON_ORDEN[hoja]) lista = lista.slice().sort(function (a, b) {
         return (hoja === 'Enlaces' ? String(a.seccion).localeCompare(String(b.seccion)) : 0) || porOrden(a, b);
       });
-      var act = hoja === 'Frases' ? 'activa' : 'activo';
-      var html = '<div class="cm-row"><button class="cm-btn cm-pri" type="button" data-a="new">+ Nuevo</button></div>';
+      var total = lista.length;
+      if (q) lista = lista.filter(function (r) { return Object.keys(r).some(function (k) { return String(r[k]).toLowerCase().indexOf(q) >= 0; }); });
+      var html = '';
       if (todas.some(function (r) { return !r.id; })) html += '<p class="cm-st">Hay filas sin ID, no se pueden editar todavía. <button class="cm-btn" type="button" data-a="fix">Reparar hojas</button></p>';
+      html += '<p class="cm-cnt">' + (q ? lista.length + ' de ' + total : total) + (total === 1 ? ' elemento' : ' elementos') + '</p>';
       html += lista.length ? lista.map(function (r) {
         var on = si(r[act], true);
         var lbl = String(r[LBL[hoja]] || r.id || '(sin texto)'); if (lbl.length > 70) lbl = lbl.slice(0, 70) + '…';
         var meta = hoja === 'Enlaces' ? (r.seccion || '') + (r.grupo ? ' · ' + r.grupo : '')
           : hoja === 'Frases' ? (r.fecha ? r.fecha + ' · ' : '') + (r.tema || 'todos')
           : hoja === 'Temas' ? (r.inicio || '') + ' → ' + (r.fin || '') : '';
-        return '<div class="cm-r' + (on ? '' : ' off') + '" data-id="' + esc(r.id || '') + '"><div class="cm-rt"><b>' + esc(lbl) + '</b>' + (meta ? '<small>' + esc(meta) + '</small>' : '') + '</div><div class="cm-ra">' +
+        var sel = (!ed.nueva && r.id && r.id === ed.id);
+        return '<div class="cm-r' + (on ? '' : ' off') + (sel ? ' sel' : '') + '" data-id="' + esc(r.id || '') + '"><div class="cm-rt"><b>' + esc(lbl) + (on ? '' : '<span class="cm-pill">oculto</span>') + '</b>' + (meta ? '<small>' + esc(meta) + '</small>' : '') + '</div><div class="cm-ra">' +
           (CON_ORDEN[hoja] ? '<button type="button" data-a="up" title="Subir">↑</button><button type="button" data-a="dn" title="Bajar">↓</button>' : '') +
-          '<button type="button" data-a="tg" title="' + (on ? 'Desactivar' : 'Activar') + '">' + (on ? '●' : '○') + '</button>' +
+          '<button type="button" data-a="tg" title="' + (on ? 'Ocultar' : 'Mostrar') + '">' + (on ? '●' : '○') + '</button>' +
           '<button type="button" data-a="ed" title="Editar">✎</button><button type="button" data-a="del" title="Borrar">🗑</button></div></div>';
-      }).join('') : '<p class="cm-h2">No hay filas todavía.</p>';
-      if (ed.nueva) html += formHTML(hoja, null);
-      else if (ed.id) {
-        var fila = todas.filter(function (r) { return r.id === ed.id; })[0];
-        if (fila) html += formHTML(hoja, fila); else ed.id = null;
-      }
+      }).join('') : '<p class="cm-h2">' + (q ? 'Nada coincide con la búsqueda.' : 'No hay filas todavía. Pulsa «+ Nuevo» para agregar la primera.') + '</p>';
       box.innerHTML = html;
-      each(box.querySelectorAll('.cm-dp'), function (dp) {
-        var t = dp.previousElementSibling, m = /^(\d{2})-(\d{2})$/.exec(t.value.trim());
-        if (m) dp.value = new Date().getFullYear() + '-' + m[1] + '-' + m[2];
+    }
+    function renderForm() {
+      var fo = $$('#cm-fo'), hoja = ed.hoja, html = '';
+      if (ed.nueva) html = formHTML(hoja, null);
+      else if (ed.id) {
+        var fila = filas(hoja).filter(function (r) { return r.id === ed.id; })[0];
+        if (fila) html = formHTML(hoja, fila); else ed.id = null;
+      }
+      fo.innerHTML = html || '<div class="cm-empty"><b>Nada seleccionado</b><span>Toca ✎ en un elemento de la lista, o pulsa «+ Nuevo».</span></div>';
+      each(fo.querySelectorAll('.cm-dp'), function (dp) {
+        var t = dp.previousElementSibling, mm = /^(\d{2})-(\d{2})$/.exec(t.value.trim());
+        if (mm) dp.value = new Date().getFullYear() + '-' + mm[1] + '-' + mm[2];
       });
     }
+    function renderEd() { renderList(); renderForm(); badges(); }
     function recargar() { return refrescar(true).then(function (ok) { listas(); renderEd(); return ok; }); }
     function accion(promesa, ok) {
       return promesa.then(function () { return recargar(); }).then(function () { m(ok, true); }).catch(function (er) { m(er.message); });
@@ -879,10 +967,14 @@
       var dp = e.target; if (!dp.classList || !dp.classList.contains('cm-dp')) return;
       if (dp.value) dp.previousElementSibling.value = dp.value.slice(5);
     });
-    $$('#cm-hs').onchange = function () { ed.hoja = this.value; ed.id = null; ed.nueva = false; renderEd(); };
     $$('#cm-sf').onchange = function () { ed.id = null; ed.nueva = false; renderEd(); };
     $$('#cm-ed').addEventListener('click', function (e) {
-      var b = e.target.closest ? e.target.closest('button[data-a]') : null; if (!b) return;
+      var b = e.target.closest ? e.target.closest('button[data-a]') : null;
+      if (!b) {
+        var rw = e.target.closest ? e.target.closest('.cm-r') : null;
+        if (rw && rw.getAttribute('data-id')) { ed.nueva = false; ed.id = rw.getAttribute('data-id'); renderEd(); var f0 = $$('.cm-form'); if (f0 && f0.scrollIntoView) f0.scrollIntoView({ block: 'nearest' }); }
+        return;
+      }
       var a = b.getAttribute('data-a'), row = b.closest ? b.closest('.cm-r') : null, id = row ? row.getAttribute('data-id') : '';
       var hoja = ed.hoja, act = hoja === 'Frases' ? 'activa' : 'activo';
       if (['up', 'dn', 'tg', 'ed', 'del'].indexOf(a) >= 0 && !id) { m('Esta fila no tiene ID. Usa «Reparar hojas».'); return; }
@@ -964,10 +1056,6 @@
       post('agregar_frase', { frase: $$('#cm-fr').value, tema: $$('#cm-ft').value })
         .then(function () { $$('#cm-fr').value = ''; return recargar(); }).then(function () { m('Frase agregada.', true); }).catch(function (er) { m(er.message); });
     };
-    $$('#cm-fe').onclick = function () {
-      $$('#cm-hs').value = 'Frases'; ed.hoja = 'Frases'; ed.id = null; ed.nueva = false;
-      $$('#cm-det-ed').open = true; renderEd(); $$('#cm-det-ed').scrollIntoView({ block: 'start' });
-    };
 
     /* ---- textos y ajustes ---- */
     $$('#cm-as').onclick = function () {
@@ -975,7 +1063,7 @@
       each(ov.querySelectorAll('[data-k]'), function (i) { var k = i.getAttribute('data-k'); if (i.value !== (cur[k] || '')) c[k] = i.value; });
       if (!Object.keys(c).length) { m('No hay cambios que guardar.'); return; }
       m('Guardando…', true);
-      post('guardar', { cambios: c }).then(function () { return recargar(); }).then(function () { m('Textos guardados.', true); }).catch(function (er) { m(er.message); });
+      post('guardar', { cambios: c }).then(function () { return recargar(); }).then(function () { chg(); m('Textos guardados.', true); }).catch(function (er) { m(er.message); });
     };
 
     /* ---- imágenes ---- */
@@ -1000,11 +1088,56 @@
       if (u) window.open(u, '_blank', 'noopener'); else m('No hay enlace de la hoja (vuelve a entrar al panel).');
     };
 
-    listas(); renderEd();
-    if (hojaIr && KEYS[hojaIr]) {
-      $$('#cm-hs').value = hojaIr; ed.hoja = hojaIr; ed.id = null; ed.nueva = false;
-      $$('#cm-det-ed').open = true; renderEd(); setTimeout(function () { $$('#cm-det-ed').scrollIntoView({ block: 'start' }); }, 50);
+    function go(p) {
+      var esH = p.indexOf('h:') === 0, key = esH ? 'ed' : p;
+      each(ov.querySelectorAll('.cm-nv'), function (b) { b.classList.toggle('on', b.getAttribute('data-p') === p); });
+      each(ov.querySelectorAll('.cm-pane'), function (s) { s.hidden = s.getAttribute('data-pane') !== key; });
+      if (esH) {
+        var h = p.slice(2);
+        ed.hoja = h; ed.id = null; ed.nueva = false;
+        $$('#cm-q').value = '';
+        $$('#cm-et').textContent = HNOM[h] || h; $$('#cm-ep').textContent = HDESC[h] || '';
+        $$('#cm-fx').hidden = h !== 'Frases';
+        renderEd();
+      }
+      $$('.cm-main').scrollTop = 0;
     }
+    function chg() {
+      var cur = (DATA && DATA.config) || {}, n = 0;
+      each(ov.querySelectorAll('[data-k]'), function (i) {
+        var k = i.getAttribute('data-k'), c = i.value !== (cur[k] || '');
+        i.classList.toggle('chg', c); if (c) n++;
+      });
+      $$('#cm-chg').textContent = n ? n + (n === 1 ? ' cambio sin guardar' : ' cambios sin guardar') : 'Sin cambios';
+      var nv = $$('.cm-nv[data-p="textos"]'); if (nv) nv.classList.toggle('dirty', n > 0);
+    }
+    each(ov.querySelectorAll('.cm-nv'), function (b) { b.onclick = function () { go(b.getAttribute('data-p')); }; });
+    $$('#cm-q').oninput = renderList;
+    $$('#cm-new').onclick = function () {
+      ed.nueva = true; ed.id = null; renderEd();
+      var fo = $$('#cm-fo'), f = fo.querySelector('input,textarea'); if (f) f.focus();
+      if (fo.scrollIntoView) fo.scrollIntoView({ block: 'nearest' });
+    };
+    $$('[data-pane="textos"]').addEventListener('input', chg);
+    $$('#cm-file').onchange = function () {
+      var f = this.files[0], pv = $$('#cm-pv');
+      if (!f) { pv.hidden = true; return; }
+      pv.src = URL.createObjectURL(f); pv.hidden = false;
+    };
+    $$('#cm-gal').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.cm-th') : null; if (!b) return;
+      var n = b.getAttribute('data-n');
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(n).then(function () { m('Nombre copiado: ' + n, true); }, function () { m('Nombre de la imagen: ' + n, true); });
+      else m('Nombre de la imagen: ' + n, true);
+    });
+    function onEsc(e) {
+      if (!document.body.contains(ov)) { document.removeEventListener('keydown', onEsc); return; }
+      if (e.key === 'Escape') { ov.remove(); document.removeEventListener('keydown', onEsc); }
+    }
+    document.addEventListener('keydown', onEsc);
+
+    listas(); chg();
+    go(hojaIr && KEYS[hojaIr] ? 'h:' + hojaIr : 'tema');
   }
 
   /* ------------------------- gesto secreto: 7 toques al logo ------------------------- */
