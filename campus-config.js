@@ -236,8 +236,8 @@
     '.cm-sw{display:flex;align-items:center;gap:8px;color:var(--tx,#17261d)!important;font-size:.9rem!important}',
     '.cm-d{border:1.5px solid var(--bd,#e0e7e1);border-radius:12px;overflow:hidden}',
     '.cm-d>summary{cursor:pointer;padding:11px 14px;font:700 .88rem var(--f,system-ui);background:rgba(0,150,63,.07);list-style:none}',
-    '.cm-d>summary::-webkit-details-marker{display:none}.cm-d>summary::before{content:"▸";display:inline-block;margin-right:8px;transition:transform .15s}',
-    '.cm-d[open]>summary::before{transform:rotate(90deg)}',
+    '.cm-d>summary::-webkit-details-marker{display:none}.cm-d>summary::before{content:"";display:inline-block;width:6px;height:6px;margin:0 11px 1px 3px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}',
+    '.cm-d[open]>summary::before{transform:rotate(45deg)}',
     '.cm-dc{padding:12px 14px 14px;display:grid;gap:8px}',
     '.cm-h2{display:block;font-size:.72rem;color:var(--mu,#66756b);line-height:1.3;margin-top:-4px}',
     '.cm-r{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1.5px solid var(--bd,#e0e7e1);border-radius:10px}',
@@ -256,9 +256,12 @@
     '.cm-ng{margin:14px 8px 4px;font-size:.66rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mu,#66756b)}',
     '.cm-ng:first-child{margin-top:2px}',
     '.cm-nav button.cm-nv{display:flex;align-items:center;gap:9px;width:100%;box-sizing:border-box;padding:9px 10px;margin:2px 0;border:0;border-radius:11px;background:transparent;color:var(--tx,#17261d);font:600 .85rem var(--f,system-ui);text-align:left;cursor:pointer}',
-    '.cm-nv:hover{background:rgba(0,150,63,.1)}',
-    '.cm-nv.on{background:var(--o,#f07d00);color:#fff;box-shadow:0 6px 14px -8px rgba(240,125,0,.9)}',
-    '.cm-ico{flex:none;width:22px;text-align:center}',
+    '.cm-nav button.cm-nv:hover{background:rgba(0,150,63,.1)}',
+    '.cm-nav button.cm-nv.on{background:var(--o,#f07d00);color:#fff;box-shadow:0 6px 14px -8px rgba(240,125,0,.9)}',
+    '.cm-ico{flex:none;width:22px;display:grid;place-items:center}',
+    '#campus-master svg,#campus-aviso svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
+    '.cm-x,.cm-ra button,#campus-aviso button{display:grid;place-items:center;padding:0}',
+    '.cm-b button.cm-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px}',
     '.cm-nt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
     '.cm-bd{flex:none;min-width:20px;padding:1px 6px;border-radius:999px;background:rgba(0,0,0,.08);font-size:.7rem;text-align:center}',
     '.cm-bd:empty{display:none}.cm-nv.on .cm-bd{background:rgba(255,255,255,.28)}',
@@ -293,6 +296,33 @@
   ].join('\n');
 
   function $(id) { return document.getElementById(id); }
+  /* Íconos SVG (no dependen de emojis ni de fuentes del equipo) */
+  var IC = {
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    tema: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.8-.4-1.1-.3-.4-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.6-9-7.6z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/>',
+    textos: '<path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/>',
+    imgs: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/>',
+    frases: '<path d="M12 20.5s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 3c0 5.8-8 10.5-8 10.5z"/>',
+    enlaces: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    secciones: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4V5z"/>',
+    bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4l2-2zM10 21h4"/>',
+    spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',
+    refresh: '<path d="M20 11a8 8 0 0 0-14.5-4M4 5v4h4M4 13a8 8 0 0 0 14.5 4M20 19v-4h-4"/>',
+    ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/>',
+    up: '<path d="M12 19V6M6 12l6-6 6 6"/>',
+    dn: '<path d="M12 5v13M6 12l6 6 6-6"/>',
+    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    eyeoff: '<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.4-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+    pen: '<path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/>',
+    trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'
+  };
+  function ico(n, z) {
+    z = z || 16;
+    return '<svg viewBox="0 0 24 24" width="' + z + '" height="' + z + '" aria-hidden="true" focusable="false">' + (IC[n] || '') + '</svg>';
+  }
   function inyectarCSS() {
     if ($('campus-css')) return;
     var s = document.createElement('style'); s.id = 'campus-css'; s.textContent = CSS; document.head.appendChild(s);
@@ -357,7 +387,7 @@
     div.appendChild(document.createTextNode(a.texto + ' '));
     var u = urlSegura(a.enlace);
     if (u) { var l = document.createElement('a'); l.href = a.enlace; l.target = '_blank'; l.rel = 'noopener'; l.textContent = 'Ver más'; div.appendChild(l); }
-    var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar aviso'); x.textContent = '✕';
+    var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar aviso'); x.innerHTML = ico('x', 14);
     x.onclick = function () { try { sessionStorage.setItem('aviso_' + a.id, '1'); } catch (e) {} div.remove(); };
     div.appendChild(x);
     var h = document.querySelector('header'); if (h) h.insertAdjacentElement('afterend', div);
@@ -717,7 +747,7 @@
     document.body.appendChild(ov); return ov;
   }
   function pedirClave() {
-    var ov = modal('<div class="cm-h"><b>Panel master</b><button class="cm-x" type="button" aria-label="Cerrar">✕</button></div>' +
+    var ov = modal('<div class="cm-h"><b>Panel master</b><button class="cm-x" type="button" aria-label="Cerrar">' + ico('x', 16) + '</button></div>' +
       '<div class="cm-b"><label for="cm-k">Clave master</label><input id="cm-k" type="password" autocomplete="off">' +
       '<div class="cm-msg err" id="cm-e"></div><div class="cm-row"><button class="cm-btn cm-pri" id="cm-go" type="button">Entrar</button></div></div>');
     ov.querySelector('.cm-x').onclick = function () { ov.remove(); };
@@ -736,7 +766,7 @@
   function abrirMaster() {
     if (!hasDOM) return;
     inyectarCSS();
-    if (!API_URL) { modal('<div class="cm-h"><b>Panel master</b><button class="cm-x" type="button" onclick="this.closest(\'#campus-master\').remove()">✕</button></div><div class="cm-b"><p>Falta conectar la hoja: pega la URL de la app web en <b>API_URL</b> dentro de campus-config.js.</p></div>'); return; }
+    if (!API_URL) { modal('<div class="cm-h"><b>Panel master</b><button class="cm-x" type="button" onclick="this.closest(\'#campus-master\').remove()">' + ico('x', 16) + '</button></div><div class="cm-b"><p>Falta conectar la hoja: pega la URL de la app web en <b>API_URL</b> dentro de campus-config.js.</p></div>'); return; }
     if (claveMaster) abrirPanel(); else pedirClave();
   }
   var hojaUrl = '';
@@ -806,14 +836,14 @@
       Temas: 'Temas festivos: programa de cuándo a cuándo se activan.'
     };
     var NAV = [
-      ['Apariencia', [['tema', '🎨', 'Tema y animaciones'], ['textos', '✏️', 'Textos del campus'], ['imgs', '🖼️', 'Imágenes']]],
-      ['Contenido', [['h:Frases', '♥', 'Frases del corazón'], ['h:Enlaces', '🔗', 'Botones'], ['h:Secciones', '▦', 'Secciones'], ['h:Calculadoras', '🧮', 'Calculadoras'],
-        ['h:Contactos', '💬', 'Contactos de WhatsApp'], ['h:Avisos', '🔔', 'Avisos'], ['h:Temas', '🎄', 'Temas festivos']]],
-      ['Seguridad', [['claves', '🔑', 'Claves']]]
+      ['Apariencia', [['tema', 'tema', 'Tema y animaciones'], ['textos', 'textos', 'Textos del campus'], ['imgs', 'imgs', 'Imágenes']]],
+      ['Contenido', [['h:Frases', 'frases', 'Frases del corazón'], ['h:Enlaces', 'enlaces', 'Botones'], ['h:Secciones', 'secciones', 'Secciones'], ['h:Calculadoras', 'calc', 'Calculadoras'],
+        ['h:Contactos', 'chat', 'Contactos de WhatsApp'], ['h:Avisos', 'bell', 'Avisos'], ['h:Temas', 'spark', 'Temas festivos']]],
+      ['Seguridad', [['claves', 'key', 'Claves']]]
     ];
     var navHtml = NAV.map(function (g) {
       return '<div class="cm-ng">' + esc(g[0]) + '</div>' + g[1].map(function (i) {
-        return '<button type="button" class="cm-nv" data-p="' + i[0] + '"><span class="cm-ico">' + i[1] + '</span><span class="cm-nt">' + esc(i[2]) + '</span><span class="cm-bd" data-bd="' + i[0] + '"></span></button>';
+        return '<button type="button" class="cm-nv" data-p="' + i[0] + '"><span class="cm-ico">' + ico(i[1], 18) + '</span><span class="cm-nt">' + esc(i[2]) + '</span><span class="cm-bd" data-bd="' + i[0] + '"></span></button>';
       }).join('');
     }).join('');
     var AGR = [
@@ -855,11 +885,11 @@
       '<div class="cm-card"><h4>Cambiar claves</h4><input id="cm-pin" type="text" inputmode="numeric" maxlength="4" placeholder="Nuevo PIN (4 dígitos)"><input id="cm-ck" type="text" placeholder="Nueva clave de simuladores (mín. 4)"><input id="cm-mk" type="text" placeholder="Nueva clave master (mín. 8)"><button class="cm-btn cm-pri" id="cm-sk" type="button">Guardar claves</button></div></div></section>';
 
     var ov = modal(
-      '<div class="cm-h"><div><b>Panel master</b><small>Configura el campus sin tocar la hoja</small></div><button class="cm-x" type="button" aria-label="Cerrar">✕</button></div>' +
+      '<div class="cm-h"><div><b>Panel master</b><small>Configura el campus sin tocar la hoja</small></div><button class="cm-x" type="button" aria-label="Cerrar">' + ico('x', 16) + '</button></div>' +
       '<div class="cm-wrap"><div class="cm-nav" role="navigation" aria-label="Secciones del panel">' + navHtml + '</div><div class="cm-main cm-b">' +
       '<datalist id="cm-imgs"></datalist><datalist id="cm-secs"></datalist>' +
       paneTema + paneTextos + paneImgs + paneEd + paneClaves + '</div></div>' +
-      '<div class="cm-bar cm-b"><div class="cm-msg" id="cm-m"></div><div class="cm-row"><button class="cm-btn" id="cm-ref" type="button">↻ Refrescar datos</button><button class="cm-btn" id="cm-hoja" type="button">Abrir la hoja ↗</button></div></div>', 'cm-wide');
+      '<div class="cm-bar cm-b"><div class="cm-msg" id="cm-m"></div><div class="cm-row"><button class="cm-btn" id="cm-ref" type="button">' + ico('refresh', 16) + 'Refrescar datos</button><button class="cm-btn" id="cm-hoja" type="button">Abrir la hoja' + ico('ext', 16) + '</button></div></div>', 'cm-wide');
 
     var $$ = function (s) { return ov.querySelector(s); };
     var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
@@ -935,12 +965,12 @@
         var lbl = String(r[LBL[hoja]] || r.id || '(sin texto)'); if (lbl.length > 70) lbl = lbl.slice(0, 70) + '…';
         var meta = hoja === 'Enlaces' ? (r.seccion || '') + (r.grupo ? ' · ' + r.grupo : '')
           : hoja === 'Frases' ? (r.fecha ? r.fecha + ' · ' : '') + (r.tema || 'todos')
-          : hoja === 'Temas' ? (r.inicio || '') + ' → ' + (r.fin || '') : '';
+          : hoja === 'Temas' ? (r.inicio || '') + ' a ' + (r.fin || '') : '';
         var sel = (!ed.nueva && r.id && r.id === ed.id);
         return '<div class="cm-r' + (on ? '' : ' off') + (sel ? ' sel' : '') + '" data-id="' + esc(r.id || '') + '"><div class="cm-rt"><b>' + esc(lbl) + (on ? '' : '<span class="cm-pill">oculto</span>') + '</b>' + (meta ? '<small>' + esc(meta) + '</small>' : '') + '</div><div class="cm-ra">' +
-          (CON_ORDEN[hoja] ? '<button type="button" data-a="up" title="Subir">↑</button><button type="button" data-a="dn" title="Bajar">↓</button>' : '') +
-          '<button type="button" data-a="tg" title="' + (on ? 'Ocultar' : 'Mostrar') + '">' + (on ? '●' : '○') + '</button>' +
-          '<button type="button" data-a="ed" title="Editar">✎</button><button type="button" data-a="del" title="Borrar">🗑</button></div></div>';
+          (CON_ORDEN[hoja] ? '<button type="button" data-a="up" title="Subir">' + ico('up') + '</button><button type="button" data-a="dn" title="Bajar">' + ico('dn') + '</button>' : '') +
+          '<button type="button" data-a="tg" title="' + (on ? 'Ocultar' : 'Mostrar') + '">' + ico(on ? 'eye' : 'eyeoff') + '</button>' +
+          '<button type="button" data-a="ed" title="Editar">' + ico('pen') + '</button><button type="button" data-a="del" title="Borrar">' + ico('trash') + '</button></div></div>';
       }).join('') : '<p class="cm-h2">' + (q ? 'Nada coincide con la búsqueda.' : 'No hay filas todavía. Pulsa «+ Nuevo» para agregar la primera.') + '</p>';
       box.innerHTML = html;
     }
@@ -951,7 +981,7 @@
         var fila = filas(hoja).filter(function (r) { return r.id === ed.id; })[0];
         if (fila) html = formHTML(hoja, fila); else ed.id = null;
       }
-      fo.innerHTML = html || '<div class="cm-empty"><b>Nada seleccionado</b><span>Toca ✎ en un elemento de la lista, o pulsa «+ Nuevo».</span></div>';
+      fo.innerHTML = html || '<div class="cm-empty"><b>Nada seleccionado</b><span>Toca un elemento de la lista para editarlo, o pulsa «+ Nuevo».</span></div>';
       each(fo.querySelectorAll('.cm-dp'), function (dp) {
         var t = dp.previousElementSibling, mm = /^(\d{2})-(\d{2})$/.exec(t.value.trim());
         if (mm) dp.value = new Date().getFullYear() + '-' + mm[1] + '-' + mm[2];
