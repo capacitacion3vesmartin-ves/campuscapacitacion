@@ -828,9 +828,27 @@
     if (!tema || !tema.estilos) return {};
     try { var o = JSON.parse(tema.estilos); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; }
   }
+  /* Columnas verdes de los costados (body:after) y de la pantalla de bienvenida (#gate:after) */
+  function cssLados(e, d) {
+    e = e || {};
+    var cols = String(e.col || '').split(',').map(colorOk).filter(Boolean);
+    if (cols.length === 2) cols = [cols[0], cols[1], cols[0]];
+    var img = e.img ? urlImgMant(d, e.img) : '';
+    if (!img && !cols.length) return '';
+    var fondo = img ? 'url("' + img.replace(/["\\\n\r<>]/g, encodeURIComponent) + '")' : 'linear-gradient(180deg,' + (cols.length > 1 ? cols : [cols[0], cols[0]]).join(',') + ')';
+    var capa = function (a) {
+      var t = img ? ' top/' + a + 'px auto repeat-y' : ' top/' + a + 'px 100% no-repeat';
+      return fondo + ' left' + t + ',' + fondo + ' right' + t;
+    };
+    var w = Math.max(4, Math.min(60, num(e.w, img ? 24 : 8)));
+    return '#gate:after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none}\n' +
+      'body:after,#gate:after{background:' + capa(w) + '!important}\n' +
+      '@media(max-width:1023px){body:after,#gate:after{background:' + capa(Math.min(w, 10)) + '!important}}';
+  }
   function cssDe(est, d) {
     var out = [];
     Object.keys(est || {}).forEach(function (sel) {
+      if (sel === '@lados') { var cl = cssLados(est[sel], d); if (cl) out.push(cl); return; }
       if (!SEL_OK.test(sel)) return;
       try { document.querySelector(sel); } catch (e) { return; }
       var e = est[sel] || {}, r = [], bg = colorOk(e.bg), col = colorOk(e.col);
@@ -874,6 +892,7 @@
     var est = JSON.parse(JSON.stringify(leerEstilos(tema)));
     editor.on = true; aplicarEstilos(d, tema);
     /* El Panel master del index (#mst) se oculta para ver el campus; queda como botón en la barra */
+    var prevAntes = null; try { prevAntes = localStorage.getItem(PREV_KEY); } catch (e) {}
     var mstEl = $('mst'), mstEstaba = !!(mstEl && !mstEl.hidden);
     if (mstEl) mstEl.hidden = true;
     var chrome = document.createElement('style');
@@ -883,10 +902,10 @@
       '#cv-pop{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;max-height:55vh;overflow:auto;padding:12px;background:#fff;color:#17261d;border-top:3px solid #f07d00;font:500 .85rem system-ui;box-shadow:0 -8px 24px rgba(0,0,0,.25)}' +
       '#cv-pop .cv-r{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}#cv-pop input[type=text]{flex:1;min-width:180px;padding:8px;border:1.5px solid #ccd;border-radius:8px}' +
       '#cv-pop code{font-size:.72rem;word-break:break-all;background:#eef;padding:2px 5px;border-radius:5px}' +
-      '.cv-hov{outline:2px dashed #f07d00!important;outline-offset:-2px}.cv-sel{outline:3px solid #f07d00!important;outline-offset:-3px}#campus-master{z-index:2147483200!important}#cv-out{position:fixed;right:12px;top:58px;z-index:2147483100;padding:10px 16px;border:0;border-radius:999px;background:#d7263d;color:#fff;font:700 .85rem system-ui;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}';
+      '.cv-hov{outline:2px dashed #f07d00!important;outline-offset:-2px}.cv-sel{outline:3px solid #f07d00!important;outline-offset:-3px}#campus-master{z-index:2147483200!important}#cv-out{position:fixed;right:12px;top:58px;z-index:2147483100;padding:10px 16px;border:0;border-radius:999px;background:#d7263d;color:#fff;font:700 .85rem system-ui;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}#campus-prev{display:none!important}';
     var edit = document.createElement('style'); edit.id = 'campus-edit-css';
     var bar = document.createElement('div'); bar.id = 'cv-bar';
-    bar.innerHTML = '<b>Editor visual</b>' + (mstEl ? '<button id="cv-mst" type="button">🛡 Panel master</button>' : '') + '<span>Toca cualquier parte del campus</span><select id="cv-tema"></select><button id="cv-lista" type="button">Mis plantillas</button><button id="cv-save" type="button">Guardar plantilla</button><button id="cv-salir" type="button">Salir</button>';
+    bar.innerHTML = '<b>Editor visual</b>' + (mstEl ? '<button id="cv-mst" type="button">🛡 Panel master</button>' : '') + '<span>Toca cualquier parte del campus</span><select id="cv-tema"></select><button id="cv-lad" type="button">Columnas</button><button id="cv-lista" type="button">Mis plantillas</button><button id="cv-save" type="button">Guardar plantilla</button><button id="cv-salir" type="button">Salir</button>';
     var pop = document.createElement('div'); pop.id = 'cv-pop'; pop.innerHTML = 'Toca un botón, tarjeta, banner o el fondo para cambiarle el color o ponerle una imagen.';
     document.head.appendChild(chrome); document.head.appendChild(edit); document.body.appendChild(bar); document.body.appendChild(pop);
     var sel = null, hov = null, todos = false, editId = '';
@@ -912,6 +931,26 @@
       if (v) o[campo] = v; else delete o[campo];
       if (!Object.keys(o).length) delete est[k];
       pintar();
+    }
+    function panelLados() {
+      if (sel) { sel.classList.remove('cv-sel'); sel = null; }
+      var cur = est['@lados'] || {}, cs = String(cur.col || '').split(',');
+      pop.innerHTML = '<div class="cv-r"><b>Columnas de los costados</b> (campus y pantalla de bienvenida)</div>' +
+        '<div class="cv-r"><label>Color de arriba y abajo <input type="color" id="cv-l1" value="' + hex(cs[0] || '#0a3d1f') + '"></label><label>Color del centro <input type="color" id="cv-l2" value="' + hex(cs[1] || cs[0] || '#00963f') + '"></label><label>Ancho <input type="number" id="cv-lw" min="4" max="60" style="width:70px" value="' + esc(cur.w || '') + '" placeholder="8"> px</label></div>' +
+        '<div class="cv-r"><input id="cv-li" type="text" list="cv-imgs2" placeholder="Imagen que se repite (opcional): nombre subido o enlace https" value="' + esc(cur.img || '') + '"></div>' +
+        '<datalist id="cv-imgs2">' + Object.keys((DATA && DATA.imagenes) || {}).sort().map(function (n) { return '<option value="' + esc(n) + '">'; }).join('') + '</datalist>' +
+        '<div class="cv-r"><button id="cv-lq" type="button">Quitar cambios</button><button id="cv-lok" type="button">Listo</button></div>';
+      var q = function (id) { return pop.querySelector(id); };
+      function guardarLados() {
+        var o = { col: q('#cv-l1').value + ',' + q('#cv-l2').value };
+        var w = parseInt(q('#cv-lw').value, 10); if (w) o.w = String(Math.max(4, Math.min(60, w)));
+        var im = q('#cv-li').value.trim(); if (im) o.img = im;
+        est['@lados'] = o; pintar();
+      }
+      ['#cv-l1', '#cv-l2'].forEach(function (i) { q(i).oninput = guardarLados; });
+      q('#cv-lw').oninput = q('#cv-li').oninput = q('#cv-li').onchange = guardarLados;
+      q('#cv-lq').onclick = function () { delete est['@lados']; pintar(); panelLados(); };
+      q('#cv-lok').onclick = function () { pop.innerHTML = 'Toca otra parte para seguir editando, o pulsa «Guardar plantilla».'; };
     }
     function hex(v) { return colorOk(v) && /^#[0-9a-f]{6}$/i.test(v) ? v : '#ffffff'; }
     function panel() {
@@ -960,21 +999,28 @@
     var fuera = document.createElement('button'); fuera.id = 'cv-out'; fuera.type = 'button'; fuera.textContent = '✕ Salir del editor'; document.body.appendChild(fuera);
     function onKey(e) { if (e.key === 'Escape' && !$('campus-master')) salir(); }
     document.addEventListener('keydown', onKey, true);
-    function salir() {
+    function salir(keep) {
       document.removeEventListener('keydown', onKey, true); fuera.remove();
       document.removeEventListener('mouseover', onOver, true); document.removeEventListener('click', onClick, true);
       [].forEach.call(document.querySelectorAll('.cv-hov,.cv-sel'), function (x) { x.classList.remove('cv-hov', 'cv-sel'); });
       [chrome, edit, bar, pop].forEach(function (x) { x.remove(); });
       if (mstEl) mstEl.hidden = !mstEstaba;
+      if (keep !== true) { try { if (prevAntes === null) localStorage.removeItem(PREV_KEY); else localStorage.setItem(PREV_KEY, prevAntes); } catch (e) {} }
       editor.on = false; aplicar();
     }
+    bar.querySelector('#cv-lad').onclick = panelLados;
     var bMst = bar.querySelector('#cv-mst');
     if (bMst) bMst.onclick = function () { mstEl.hidden = !mstEl.hidden; bMst.textContent = mstEl.hidden ? '🛡 Panel master' : '✕ Ocultar panel'; };
     bar.querySelector('#cv-salir').onclick = salir; fuera.onclick = salir;
+    function vistaTema(id) {
+      try { localStorage.setItem(PREV_KEY, JSON.stringify({ tema: id || '', anim: true, intensidad: 100 })); } catch (e) {}
+      aplicar();
+    }
     function cargar(id) {
       editId = id; var t = temaDe(id);
       est = JSON.parse(JSON.stringify(leerEstilos(t)));
       if (sel) { sel.classList.remove('cv-sel'); sel = null; }
+      vistaTema(id);
       pintar(); llenarSelect();
       pop.innerHTML = t ? 'Editando «' + esc(t.nombre || t.id) + '». Toca una parte para cambiarla o pulsa «Guardar plantilla» para cambiar fechas, música o textos.' : 'Nueva plantilla. Toca una parte del campus para empezar.';
     }
@@ -1008,7 +1054,7 @@
         if (a === 'ed') { ov.remove(); cargar(id); return; }
         if (a === 'pr') {
           try { localStorage.setItem(PREV_KEY, JSON.stringify({ tema: id, anim: true, intensidad: 100 })); } catch (x) {}
-          ov.remove(); salir(); return;
+          ov.remove(); salir(true); return;
         }
         if (a === 'del' && !confirm('¿Borrar «' + (t.nombre || id) + '»? No se puede deshacer.')) return;
         err.textContent = 'Un momento…';
