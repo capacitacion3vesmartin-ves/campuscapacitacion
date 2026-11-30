@@ -5,7 +5,7 @@
    - Temas festivos: animaciones, gorro del logo, decoración del banner.
    - Panel master: botón "Configurar campus" tras ingresar la clave master (o Ctrl+Shift+M, o #master).
    Si la hoja no responde, la página sigue funcionando con sus datos locales.
-   Versión 4: los temas festivos también cambian las barras laterales (lateral_1..4) y el color de los separadores (separador).
+   Versión 4: los temas pueden cambiar costados, separadores e imagen de fondo del banner; la etiqueta del banner conserva su diseño.
    Versión 3: el botón de animaciones va en la pila de abajo a la izquierda (siempre visible) y el master puede entrar al campus (Campus.setMaster).
    Versión 2: el Panel master edita claves, frases, botones, secciones, calculadoras,
    contactos, avisos, temas, textos, música e imágenes (requiere Code.gs v2).
@@ -485,12 +485,46 @@
   }
 
   /* ------------------------- banner: etiqueta, imagen, degradado ------------------------- */
+  function imagenTema(d, v) {
+    v = String(v || '').trim();
+    if (!v) return '';
+    var u = (d.imagenes || {})[v] || v;
+    var m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+    if (m) u = 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1920';
+    return /^https:\/\//i.test(u) ? u.replace(/["\\\n\r<>]/g, encodeURIComponent) : '';
+  }
+  /* costados, separadores y fondo del banner: todo en una hoja de estilo que se borra al quitar el tema */
+  function decorarPagina(d, tema) {
+    var s = $('campus-tema-css'); if (s) s.remove();
+    if (!tema) return;
+    var css = [];
+    var cols = String(tema.color_lados || '').split(',').map(colorOk).filter(Boolean);
+    var img = imagenTema(d, tema.imagen_lados);
+    if (img || cols.length) {
+      var w = Math.max(4, Math.min(60, num(tema.ancho_lados, img ? 24 : 8)));
+      var fondo = img ? 'url("' + img + '")' : 'linear-gradient(180deg,' + (cols.length > 1 ? cols : [cols[0], cols[0]]).join(',') + ')';
+      var capa = function (a) {
+        var t = img ? ' top/' + a + 'px auto repeat-y' : ' top/' + a + 'px 100% no-repeat';
+        return fondo + ' left' + t + ',' + fondo + ' right' + t;
+      };
+      css.push('body:after{background:' + capa(w) + '!important}');
+      css.push('@media(max-width:1023px){body:after{background:' + capa(Math.min(w, 10)) + '!important}}');
+    }
+    var sep = colorOk(tema.color_separador);
+    if (sep) css.push(':root{--sep:' + sep + '}.ttl:before,.ttl:after{background:' + sep + '!important}');
+    var bg = imagenTema(d, tema.banner_imagen);
+    if (bg) css.push('.hero{background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.15)),url("' + bg + '") center/cover no-repeat!important}');
+    if (!css.length) return;
+    s = document.createElement('style'); s.id = 'campus-tema-css'; s.textContent = css.join('\n'); document.head.appendChild(s);
+  }
   function aplicarBanner(d, tema) {
     var c = d.config || {};
     var tag = document.querySelector('.hero-tag'), hero = document.querySelector('.hero'), img = document.querySelector('.hero-img');
     if (tag) {
       var txt = (tema && tema.etiqueta_hero) || c.hero_etiqueta;
-      if (txt) tag.textContent = txt;
+      var donde = tag.querySelector('.ht-tx b') || tag;
+      if (ORIG.tagTxt === undefined) ORIG.tagTxt = donde.textContent;
+      donde.textContent = txt || ORIG.tagTxt;
       tag.style.background = (tema && colorOk(tema.color_etiqueta)) || ORIG.tagBg || '';
     }
     if (hero) {
@@ -499,16 +533,6 @@
     }
     var url = (tema && tema.hero_imagen_url) || c.hero_imagen_url;
     if (img && url && img.getAttribute('src') !== url) { img.src = url; }
-  }
-
-  /* ------------------------- laterales y separadores (por tema) ------------------------- */
-  var VARS_EST = { '--l1': 'lateral_1', '--l2': 'lateral_2', '--l3': 'lateral_3', '--l4': 'lateral_4', '--sep': 'separador' };
-  function aplicarEstructura(tema) {
-    var r = document.documentElement;
-    Object.keys(VARS_EST).forEach(function (v) {
-      var val = tema && colorOk(tema[VARS_EST[v]]);
-      if (val) r.style.setProperty(v, val); else r.style.removeProperty(v);
-    });
   }
 
   /* ------------------------- motor de partículas ------------------------- */
@@ -691,7 +715,7 @@
     guardarOriginales();
     var cols = tema ? String(tema.colores || '').split(',').map(function (x) { return x.trim(); }).filter(colorOk) : [];
     aplicarBanner(d, tema);
-    aplicarEstructura(tema);
+    decorarPagina(d, tema);
     ponerGorro(tema);
     ponerDeco(tema, cols);
     var tipo = tema ? String(tema.animacion || '').toLowerCase() : '';
@@ -789,10 +813,10 @@
   var CON_ORDEN = { Enlaces: 1, Secciones: 1, Calculadoras: 1, Contactos: 1 };
   var SINO = { activo: 1, activa: 1, clave: 1 };
   var AREA = { frase: 1, descripcion: 1, descripcion_inicio: 1 };
-  var IMGK = { hero_imagen: 1, logo_imagen: 1, imagen: 1, gorro: 1 };
+  var IMGK = { banner_imagen: 1, imagen_lados: 1, hero_imagen: 1, logo_imagen: 1, imagen: 1, gorro: 1 };
   var ESQ_DEF = {
     Frases: ['id', 'frase', 'tema', 'activa', 'fecha', 'autor'],
-    Temas: ['id', 'nombre', 'activo', 'inicio', 'fin', 'prioridad', 'animacion', 'cantidad', 'velocidad', 'colores', 'decoracion', 'gorro', 'gorro_x', 'gorro_y', 'gorro_alto', 'gorro_giro', 'etiqueta_hero', 'color_etiqueta', 'banner_color_1', 'banner_color_2', 'lateral_1', 'lateral_2', 'lateral_3', 'lateral_4', 'separador', 'hero_imagen', 'musica_url'],
+    Temas: ['id', 'nombre', 'activo', 'inicio', 'fin', 'prioridad', 'animacion', 'cantidad', 'velocidad', 'colores', 'decoracion', 'gorro', 'gorro_x', 'gorro_y', 'gorro_alto', 'gorro_giro', 'etiqueta_hero', 'color_etiqueta', 'banner_color_1', 'banner_color_2', 'hero_imagen', 'musica_url', 'banner_imagen', 'color_lados', 'imagen_lados', 'ancho_lados', 'color_separador'],
     Secciones: ['id', 'titulo', 'descripcion', 'icono', 'paleta', 'url', 'activo', 'ubicacion', 'orden', 'descripcion_inicio'],
     Enlaces: ['id', 'seccion', 'grupo', 'texto', 'icono', 'url', 'clave', 'destacado', 'abre', 'orden', 'activo'],
     Calculadoras: ['id', 'nombre', 'imagen', 'url', 'color', 'orden', 'activo'],
@@ -809,7 +833,8 @@
     cantidad: 'Cantidad de partículas', velocidad: 'Velocidad', colores: 'Colores (separados por coma)', decoracion: 'Decoración (luces, banderines, ninguna)',
     gorro: 'Gorro del logo (santa, bruja, ninguno o archivo)', gorro_x: 'Gorro: posición X', gorro_y: 'Gorro: posición Y', gorro_alto: 'Gorro: tamaño', gorro_giro: 'Gorro: giro',
     etiqueta_hero: 'Etiqueta del banner', color_etiqueta: 'Color de la etiqueta', banner_color_1: 'Banner: color 1', banner_color_2: 'Banner: color 2',
-    lateral_1: 'Barras laterales: color de los bordes (#rrggbb)', lateral_2: 'Barras laterales: color intermedio', lateral_3: 'Barras laterales: color principal', lateral_4: 'Barras laterales: color del centro (línea fina)', separador: 'Separadores entre columnas (#rrggbb)',
+    banner_imagen: 'Banner: imagen de fondo (archivo o enlace https)', color_lados: 'Costados: colores separados por coma (#rrggbb)',
+    imagen_lados: 'Costados: imagen que se repite (archivo o enlace https)', ancho_lados: 'Costados: ancho en píxeles (4 a 60)', color_separador: 'Separadores: color (#rrggbb)',
     hero_imagen: 'Imagen del banner (archivo)', musica_url: 'Música (enlace mp3, opcional)'
   };
   var AJ = [
@@ -934,7 +959,11 @@
 
     /* ---- editor genérico de hojas ---- */
     function filas(hoja) { return (DATA && DATA[KEYS[hoja]]) || []; }
-    function colsDe(hoja) { return ((DATA && DATA.esquema) || ESQ_DEF)[hoja] || ESQ_DEF[hoja]; }
+    function colsDe(hoja) {
+      var c = ((DATA && DATA.esquema) || ESQ_DEF)[hoja] || ESQ_DEF[hoja];
+      if (hoja !== 'Temas') return c;
+      return c.concat(['banner_imagen', 'color_lados', 'imagen_lados', 'ancho_lados', 'color_separador'].filter(function (k) { return c.indexOf(k) < 0; }));
+    }
     function campo(c, v, hoja, nueva) {
       v = (v === undefined || v === null) ? '' : v;
       var lb = '<label>' + esc(ETQ[c] || c) + '</label>';
