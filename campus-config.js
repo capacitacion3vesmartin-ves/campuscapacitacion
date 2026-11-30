@@ -5,6 +5,7 @@
    - Temas festivos: animaciones, gorro del logo, decoración del banner.
    - Panel master: botón "Configurar campus" tras ingresar la clave master (o Ctrl+Shift+M, o #master).
    Si la hoja no responde, la página sigue funcionando con sus datos locales.
+   Versión 5b: en mantenimiento no suena la música y hay botón «Volver al inicio».
    Versión 5: el mantenimiento ya no tapa la bienvenida (login); aparece solo al entrar al campus, con título, mensaje e imagen/GIF editables desde el Panel master.
    Versión 4: los temas pueden cambiar costados, separadores e imagen de fondo del banner; la etiqueta del banner conserva su diseño.
    Versión 3: el botón de animaciones va en la pila de abajo a la izquierda (siempre visible) y el master puede entrar al campus (Campus.setMaster).
@@ -420,11 +421,18 @@
     var h = document.createElement('h2'); h.textContent = cfg.mantenimiento_titulo || 'Campus en mantenimiento';
     var p = document.createElement('p'); p.textContent = cfg.mantenimiento_mensaje || 'Estamos mejorando el campus. Vuelve en unos minutos.';
     box.appendChild(h); box.appendChild(p);
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'cmt-x';
     if (previa) {
-      var x = document.createElement('button'); x.type = 'button'; x.className = 'cmt-x'; x.textContent = 'Cerrar vista previa';
+      x.textContent = 'Cerrar vista previa';
       x.onclick = function () { div.remove(); };
-      box.appendChild(x);
+    } else {
+      x.textContent = 'Volver al inicio';
+      x.onclick = function () {
+        try { sessionStorage.removeItem('dni'); } catch (e) {}
+        location.replace(location.pathname + location.search);   // recarga y deja la pantalla de bienvenida
+      };
     }
+    box.appendChild(x);
     div.appendChild(box); document.body.appendChild(div);
     return div;
   }
@@ -433,12 +441,29 @@
     var v = $('campus-mant-prev'); if (v) v.remove();
     pantallaMant(d || {}, cfg || {}, true);
   }
+  /* Con el campus en mantenimiento no debe sonar la música (el master queda exento) */
+  function mantActiva() {
+    var master = false; try { master = sessionStorage.getItem('campus_master') === '1'; } catch (e) {}
+    return !!DATA && si((DATA.config || {}).mantenimiento, false) && !master && location.hash !== '#master';
+  }
+  var audiosVistos = [];
+  if (hasDOM && window.HTMLMediaElement && !HTMLMediaElement.prototype.__campusMant) {
+    var playOrig = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      if (audiosVistos.indexOf(this) < 0) audiosVistos.push(this);
+      if (mantActiva()) { try { this.pause(); } catch (e) {} return Promise.resolve(); }
+      return playOrig.apply(this, arguments);
+    };
+    HTMLMediaElement.prototype.__campusMant = true;
+  }
+  function silenciar() { if (mantActiva()) audiosVistos.forEach(function (a) { try { a.pause(); } catch (e) {} }); }
   /* La bienvenida (login) siempre se ve. El mantenimiento solo aparece cuando la persona ya entró al campus. */
   function yaEntro() { return hasDOM && document.body && !document.body.classList.contains('locked'); }
   function mantenimiento(d) {
     var viejo = $('campus-mant');
     var master = false; try { master = sessionStorage.getItem('campus_master') === '1'; } catch (e) {}
     var cfg = (d && d.config) || {};
+    silenciar();
     if (!si(cfg.mantenimiento, false) || master || location.hash === '#master' || !yaEntro()) { if (viejo) viejo.remove(); return; }
     var sig = [cfg.mantenimiento_titulo, cfg.mantenimiento_mensaje, cfg.mantenimiento_imagen].join('|');
     if (viejo && viejo.getAttribute('data-sig') === sig) return;   // sin cambios: no se recarga el GIF
