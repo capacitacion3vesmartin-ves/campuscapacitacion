@@ -1374,7 +1374,7 @@ if(gate){
     if(window.Campus&&Campus.setMaster)Campus.setMaster(MK);
     mst.hidden=true;document.body.appendChild(mst);mst.classList.remove("solo");
     if(lmaster)lmaster.hidden=false;
-    document.body.classList.remove("locked");gate.classList.add("out");setTimeout(()=>gate.remove(),450);play();setTimeout(anuncio,700);
+    document.body.classList.remove("locked");gate.classList.add("out");setTimeout(()=>{gate.inert=true},450);play();setTimeout(anuncio,700); /* el master conserva la bienvenida (oculta) para editarla en el Editor visual */
   });
   if(lmaster)lmaster.addEventListener("click",()=>{eyesReset();mst.classList.remove("solo");mst.hidden=false;$("mauth").hidden=true;$("mlist").hidden=false;$("mme0").textContent="";mmsg("");pintar();cargar()});
   /* Editores de campus-config.js (#campus-master, z-index 400): el panel (z 320) queda debajo, abierto; al cerrar el editor se vuelve a él */
