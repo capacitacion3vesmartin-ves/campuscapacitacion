@@ -873,6 +873,9 @@
     var d = DATA, tema = resolverTema(d, new Date());
     var est = JSON.parse(JSON.stringify(leerEstilos(tema)));
     editor.on = true; aplicarEstilos(d, tema);
+    /* El Panel master del index (#mst) se oculta para ver el campus; queda como botón en la barra */
+    var mstEl = $('mst'), mstEstaba = !!(mstEl && !mstEl.hidden);
+    if (mstEl) mstEl.hidden = true;
     var chrome = document.createElement('style');
     chrome.textContent = '#cv-bar{position:fixed;top:0;left:0;right:0;z-index:2147483000;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:#17261d;color:#fff;font:600 .85rem system-ui}' +
       '#cv-bar select{padding:7px;border-radius:8px;max-width:170px;font:600 .8rem system-ui}#cv-bar span{opacity:.75;font-weight:500;flex:1;min-width:120px}#cv-bar button,#cv-pop button{padding:8px 12px;border:0;border-radius:9px;font:700 .8rem system-ui;cursor:pointer;background:#fff;color:#17261d;border:1px solid #ccd}' +
@@ -883,7 +886,7 @@
       '.cv-hov{outline:2px dashed #f07d00!important;outline-offset:-2px}.cv-sel{outline:3px solid #f07d00!important;outline-offset:-3px}#campus-master{z-index:2147483200!important}#cv-out{position:fixed;right:12px;top:58px;z-index:2147483100;padding:10px 16px;border:0;border-radius:999px;background:#d7263d;color:#fff;font:700 .85rem system-ui;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}';
     var edit = document.createElement('style'); edit.id = 'campus-edit-css';
     var bar = document.createElement('div'); bar.id = 'cv-bar';
-    bar.innerHTML = '<b>Editor visual</b><span>Toca cualquier parte del campus</span><select id="cv-tema"></select><button id="cv-lista" type="button">Mis plantillas</button><button id="cv-save" type="button">Guardar plantilla</button><button id="cv-salir" type="button">Salir</button>';
+    bar.innerHTML = '<b>Editor visual</b>' + (mstEl ? '<button id="cv-mst" type="button">🛡 Panel master</button>' : '') + '<span>Toca cualquier parte del campus</span><select id="cv-tema"></select><button id="cv-lista" type="button">Mis plantillas</button><button id="cv-save" type="button">Guardar plantilla</button><button id="cv-salir" type="button">Salir</button>';
     var pop = document.createElement('div'); pop.id = 'cv-pop'; pop.innerHTML = 'Toca un botón, tarjeta, banner o el fondo para cambiarle el color o ponerle una imagen.';
     document.head.appendChild(chrome); document.head.appendChild(edit); document.body.appendChild(bar); document.body.appendChild(pop);
     var sel = null, hov = null, todos = false, editId = '';
@@ -901,7 +904,7 @@
       pintar();
       pop.innerHTML = t ? 'Editando «' + esc(t.nombre || t.id) + '». Toca una parte para cambiarla o pulsa «Guardar plantilla» para cambiar sus fechas, música o textos.' : 'Nueva plantilla. Toca una parte del campus para empezar.';
     };
-    function propio(t) { return t && t.closest && t.closest('#cv-bar,#cv-pop,#campus-master'); }
+    function propio(t) { return t && t.closest && t.closest('#cv-bar,#cv-pop,#campus-master,#mst'); }
     function pintar() { edit.textContent = cssDe(est, DATA); }
     function clave() { return selDe(sel, todos) || selDe(sel, false); }
     function poner(campo, v) {
@@ -962,8 +965,11 @@
       document.removeEventListener('mouseover', onOver, true); document.removeEventListener('click', onClick, true);
       [].forEach.call(document.querySelectorAll('.cv-hov,.cv-sel'), function (x) { x.classList.remove('cv-hov', 'cv-sel'); });
       [chrome, edit, bar, pop].forEach(function (x) { x.remove(); });
+      if (mstEl) mstEl.hidden = !mstEstaba;
       editor.on = false; aplicar();
     }
+    var bMst = bar.querySelector('#cv-mst');
+    if (bMst) bMst.onclick = function () { mstEl.hidden = !mstEl.hidden; bMst.textContent = mstEl.hidden ? '🛡 Panel master' : '✕ Ocultar panel'; };
     bar.querySelector('#cv-salir').onclick = salir; fuera.onclick = salir;
     function cargar(id) {
       editId = id; var t = temaDe(id);
