@@ -5,6 +5,7 @@
    - Temas festivos: animaciones, gorro del logo, decoración del banner.
    - Panel master: botón "Configurar campus" tras ingresar la clave master (o Ctrl+Shift+M, o #master).
    Si la hoja no responde, la página sigue funcionando con sus datos locales.
+   Versión 5: el mantenimiento ya no tapa la bienvenida (login); aparece solo al entrar al campus, con título, mensaje e imagen/GIF editables desde el Panel master.
    Versión 4: los temas pueden cambiar costados, separadores e imagen de fondo del banner; la etiqueta del banner conserva su diseño.
    Versión 3: el botón de animaciones va en la pila de abajo a la izquierda (siempre visible) y el master puede entrar al campus (Campus.setMaster).
    Versión 2: el Panel master edita claves, frases, botones, secciones, calculadoras,
@@ -218,8 +219,12 @@
     '#campus-fxbtn.off:after{content:"";position:absolute;width:26px;height:2px;border-radius:2px;background:currentColor;transform:rotate(-45deg)}',
     '#campus-prev{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:350;background:#222;color:#fff;padding:8px 14px;border-radius:999px;font:600 .8rem var(--f,system-ui);display:flex;gap:10px;align-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35)}',
     '#campus-prev button{border:0;border-radius:999px;background:var(--o,#f07d00);color:#fff;padding:4px 10px;font:700 .75rem var(--f,system-ui);cursor:pointer}',
-    '#campus-mant{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px;text-align:center;color:#fff;background:linear-gradient(135deg,var(--gd,#06502a),var(--g,#00963f));font-family:var(--f,system-ui)}',
-    '#campus-mant h2{margin:0 0 10px;font-size:1.6rem}#campus-mant p{margin:0;opacity:.92;max-width:440px}',
+    '#campus-mant,#campus-mant-prev{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px;text-align:center;color:#fff;overflow-y:auto;background:linear-gradient(135deg,var(--gd,#06502a),var(--g,#00963f));font-family:var(--f,system-ui)}',
+    '#campus-mant-prev{z-index:500}',
+    '.cmt-box{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:460px;width:100%}',
+    '.cmt-img{display:block;max-width:100%;max-height:42vh;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.28);object-fit:contain}',
+    '.cmt-box h2{margin:0;font-size:1.6rem;line-height:1.2}.cmt-box p{margin:0;opacity:.92;white-space:pre-line;line-height:1.45}',
+    '.cmt-x{margin-top:6px;padding:10px 20px;border:0;border-radius:999px;background:#fff;color:#06502a;font:700 .9rem system-ui;cursor:pointer}',
     '#campus-master{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:16px;background:rgba(3,30,16,.62);backdrop-filter:blur(4px);font-family:var(--f,system-ui)}',
     '.cm-box{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--card,#fff);color:var(--tx,#17261d);border-radius:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}',
     '.cm-h{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--o,#f07d00);color:#fff;border-radius:20px 20px 0 0;position:sticky;top:0}',
@@ -393,15 +398,66 @@
     div.appendChild(x);
     var h = document.querySelector('header'); if (h) h.insertAdjacentElement('afterend', div);
   }
+  /* Imagen o GIF de la pantalla de mantenimiento: acepta el nombre de una imagen subida, un enlace https o un enlace de Drive (el GIF conserva su animación) */
+  function urlImgMant(d, v) {
+    v = String(v || '').trim();
+    if (!v) return '';
+    var u = String((d.imagenes || {})[v] || v);
+    var m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^#]*?id=)([\w-]+)/);
+    if (m) return 'https://lh3.googleusercontent.com/d/' + m[1];
+    return /^https:\/\//i.test(u) ? u : '';
+  }
+  function pantallaMant(d, cfg, previa) {
+    var div = document.createElement('div');
+    div.id = previa ? 'campus-mant-prev' : 'campus-mant';
+    var box = document.createElement('div'); box.className = 'cmt-box';
+    var src = urlImgMant(d, cfg.mantenimiento_imagen);
+    if (src) {
+      var im = document.createElement('img'); im.className = 'cmt-img'; im.alt = ''; im.src = src;
+      im.onerror = function () { im.remove(); };
+      box.appendChild(im);
+    }
+    var h = document.createElement('h2'); h.textContent = cfg.mantenimiento_titulo || 'Campus en mantenimiento';
+    var p = document.createElement('p'); p.textContent = cfg.mantenimiento_mensaje || 'Estamos mejorando el campus. Vuelve en unos minutos.';
+    box.appendChild(h); box.appendChild(p);
+    if (previa) {
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'cmt-x'; x.textContent = 'Cerrar vista previa';
+      x.onclick = function () { div.remove(); };
+      box.appendChild(x);
+    }
+    div.appendChild(box); document.body.appendChild(div);
+    return div;
+  }
+  /* Vista previa para el master (no depende de que el mantenimiento esté activo) */
+  function previaMantenimiento(d, cfg) {
+    var v = $('campus-mant-prev'); if (v) v.remove();
+    pantallaMant(d || {}, cfg || {}, true);
+  }
+  /* La bienvenida (login) siempre se ve. El mantenimiento solo aparece cuando la persona ya entró al campus. */
+  function yaEntro() { return hasDOM && document.body && !document.body.classList.contains('locked'); }
   function mantenimiento(d) {
-    var viejo = $('campus-mant'); if (viejo) viejo.remove();
+    var viejo = $('campus-mant');
     var master = false; try { master = sessionStorage.getItem('campus_master') === '1'; } catch (e) {}
-    if (!si((d.config || {}).mantenimiento, false) || master || location.hash === '#master') return;
-    var div = document.createElement('div'); div.id = 'campus-mant';
-    var box = document.createElement('div');
-    var h = document.createElement('h2'); h.textContent = 'Campus en mantenimiento';
-    var p = document.createElement('p'); p.textContent = d.config.mantenimiento_mensaje || 'Estamos mejorando el campus. Vuelve en unos minutos.';
-    box.appendChild(h); box.appendChild(p); div.appendChild(box); document.body.appendChild(div);
+    var cfg = (d && d.config) || {};
+    if (!si(cfg.mantenimiento, false) || master || location.hash === '#master' || !yaEntro()) { if (viejo) viejo.remove(); return; }
+    var sig = [cfg.mantenimiento_titulo, cfg.mantenimiento_mensaje, cfg.mantenimiento_imagen].join('|');
+    if (viejo && viejo.getAttribute('data-sig') === sig) return;   // sin cambios: no se recarga el GIF
+    if (viejo) viejo.remove();
+    pantallaMant(d, cfg, false).setAttribute('data-sig', sig);
+  }
+  /* Al pasar la bienvenida (el cuerpo deja de estar "locked") se muestra el mantenimiento si está activo */
+  function vigilarIngreso() {
+    if (!hasDOM || vigilarIngreso.on) return;
+    var iniciar = function () {
+      if (!document.body || vigilarIngreso.on) return;
+      vigilarIngreso.on = true;
+      var antes = yaEntro();
+      new MutationObserver(function () {
+        var ahora = yaEntro();
+        if (ahora !== antes) { antes = ahora; if (DATA) mantenimiento(DATA); }
+      }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    };
+    if (document.body) iniciar(); else document.addEventListener('DOMContentLoaded', iniciar);
   }
 
   /* ------------------------- gorros ------------------------- */
@@ -746,7 +802,7 @@
     try { aplicarTextos(DATA, tema); } catch (e) { console.error(e); }
     try { aplicarTema(DATA, tema); } catch (e) { console.error(e); }
     try { aviso(DATA, hoy); mantenimiento(DATA); badgePrev(DATA); } catch (e) { console.error(e); }
-    iniciarGesto();
+    vigilarIngreso(); iniciarGesto();
   }
 
   function sinTs(d) { var c = Object.assign({}, d); delete c.generado; return JSON.stringify(c); }
@@ -904,7 +960,13 @@
       '<p class="cm-st">Tema ahora: <b>' + esc(ahora ? ahora.nombre : 'ninguno') + '</b>' + (prev ? ' (vista previa)' : '') + '</p>' +
       '<div class="cm-g2"><div class="cm-card"><h4>Tema</h4><select id="cm-tema">' + opts + '</select><small class="cm-h2">«Automático» sigue las fechas de los temas festivos.</small></div>' +
       '<div class="cm-card"><h4>Animaciones</h4><label class="cm-sw"><input type="checkbox" id="cm-anim"> Animaciones encendidas</label><label for="cm-int">Intensidad: <span id="cm-iv"></span></label><input id="cm-int" type="range" min="30" max="150" step="10"></div>' +
-      '<div class="cm-card cm-span"><h4>Mantenimiento</h4><label class="cm-sw"><input type="checkbox" id="cm-mt"> Pantalla de mantenimiento (tú sigues entrando)</label><input id="cm-mm" type="text" placeholder="Mensaje de mantenimiento" value="' + esc(cfg.mantenimiento_mensaje || '') + '"></div></div>' +
+      '<div class="cm-card cm-span"><h4>Pantalla de mantenimiento</h4>' +
+        '<label class="cm-sw"><input type="checkbox" id="cm-mt"> Activar mantenimiento (aparece al entrar al campus; la bienvenida siempre se ve y tú sigues entrando)</label>' +
+        '<label for="cm-mtit">Título</label><input id="cm-mtit" type="text" placeholder="Campus en mantenimiento" value="' + esc(cfg.mantenimiento_titulo || '') + '">' +
+        '<label for="cm-mm">Mensaje</label><textarea id="cm-mm" rows="3" placeholder="Estamos mejorando el campus. Vuelve en unos minutos.">' + esc(cfg.mantenimiento_mensaje || '') + '</textarea>' +
+        '<label for="cm-mimg">Imagen o GIF (opcional)</label><input id="cm-mimg" type="text" list="cm-imgs" placeholder="Nombre de una imagen subida, o enlace https / de Drive" value="' + esc(cfg.mantenimiento_imagen || '') + '">' +
+        '<small class="cm-h2">Sube el archivo en «Imágenes» (admite GIF) y escribe aquí su nombre, o pega un enlace. Déjalo vacío para no mostrar imagen.</small>' +
+        '<div class="cm-row"><button class="cm-btn" id="cm-mprev" type="button">Ver cómo se ve</button></div></div></div>' +
       '<div class="cm-row"><button class="cm-btn" id="cm-prev" type="button">Probar en mi pantalla</button><button class="cm-btn cm-pri" id="cm-pub" type="button">Publicar para todos</button></div></section>';
     var paneTextos = '<section class="cm-pane" data-pane="textos" hidden><div class="cm-ph"><h3>Textos del campus</h3><p>Banner, pantalla del PIN, títulos, pie de página y música. Los campos que cambies se marcan en naranja hasta que los guardes.</p></div>' +
       textosHtml + '<div class="cm-sticky"><span class="cm-h2" id="cm-chg" style="margin:0">Sin cambios</span><button class="cm-btn cm-pri" id="cm-as" type="button">Guardar textos</button></div></section>';
@@ -1087,10 +1149,14 @@
       else { o.tema = v === '__ninguno' ? '' : v; try { localStorage.setItem(PREV_KEY, JSON.stringify(o)); } catch (e) {} }
       aplicar(); m('Vista previa aplicada solo en tu pantalla.', true);
     };
+    $$('#cm-mprev').onclick = function () {
+      previaMantenimiento(DATA, { mantenimiento_titulo: $$('#cm-mtit').value, mantenimiento_mensaje: $$('#cm-mm').value, mantenimiento_imagen: $$('#cm-mimg').value.trim() });
+    };
     $$('#cm-pub').onclick = function () {
       var v = $$('#cm-tema').value, c = {
         animaciones: $$('#cm-anim').checked ? 'SI' : 'NO', intensidad: $$('#cm-int').value,
-        mantenimiento: $$('#cm-mt').checked ? 'SI' : 'NO', mantenimiento_mensaje: $$('#cm-mm').value
+        mantenimiento: $$('#cm-mt').checked ? 'SI' : 'NO', mantenimiento_mensaje: $$('#cm-mm').value,
+        mantenimiento_titulo: $$('#cm-mtit').value, mantenimiento_imagen: $$('#cm-mimg').value.trim()
       };
       if (v === '__auto') { c.modo_tema = 'auto'; c.tema_manual = ''; } else if (v === '__ninguno') { c.modo_tema = 'ninguno'; } else { c.modo_tema = 'manual'; c.tema_manual = v; }
       m('Publicando…', true);
