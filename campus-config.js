@@ -5,6 +5,7 @@
    - Temas festivos: animaciones, gorro del logo, decoración del banner.
    - Panel master: botón "Configurar campus" tras ingresar la clave master (o Ctrl+Shift+M, o #master).
    Si la hoja no responde, la página sigue funcionando con sus datos locales.
+   Versión 4: los temas festivos también cambian las barras laterales (lateral_1..4) y el color de los separadores (separador).
    Versión 3: el botón de animaciones va en la pila de abajo a la izquierda (siempre visible) y el master puede entrar al campus (Campus.setMaster).
    Versión 2: el Panel master edita claves, frases, botones, secciones, calculadoras,
    contactos, avisos, temas, textos, música e imágenes (requiere Code.gs v2).
@@ -500,6 +501,16 @@
     if (img && url && img.getAttribute('src') !== url) { img.src = url; }
   }
 
+  /* ------------------------- laterales y separadores (por tema) ------------------------- */
+  var VARS_EST = { '--l1': 'lateral_1', '--l2': 'lateral_2', '--l3': 'lateral_3', '--l4': 'lateral_4', '--sep': 'separador' };
+  function aplicarEstructura(tema) {
+    var r = document.documentElement;
+    Object.keys(VARS_EST).forEach(function (v) {
+      var val = tema && colorOk(tema[VARS_EST[v]]);
+      if (val) r.style.setProperty(v, val); else r.style.removeProperty(v);
+    });
+  }
+
   /* ------------------------- motor de partículas ------------------------- */
   var Motor = (function () {
     var cv, cx, W = 0, H = 0, dpr = 1, parts = [], raf = 0, cfg = null, t0 = 0, last = 0, frames = 0, acc = 0, nivel = 0, sprite = null;
@@ -680,6 +691,7 @@
     guardarOriginales();
     var cols = tema ? String(tema.colores || '').split(',').map(function (x) { return x.trim(); }).filter(colorOk) : [];
     aplicarBanner(d, tema);
+    aplicarEstructura(tema);
     ponerGorro(tema);
     ponerDeco(tema, cols);
     var tipo = tema ? String(tema.animacion || '').toLowerCase() : '';
@@ -780,7 +792,7 @@
   var IMGK = { hero_imagen: 1, logo_imagen: 1, imagen: 1, gorro: 1 };
   var ESQ_DEF = {
     Frases: ['id', 'frase', 'tema', 'activa', 'fecha', 'autor'],
-    Temas: ['id', 'nombre', 'activo', 'inicio', 'fin', 'prioridad', 'animacion', 'cantidad', 'velocidad', 'colores', 'decoracion', 'gorro', 'gorro_x', 'gorro_y', 'gorro_alto', 'gorro_giro', 'etiqueta_hero', 'color_etiqueta', 'banner_color_1', 'banner_color_2', 'hero_imagen', 'musica_url'],
+    Temas: ['id', 'nombre', 'activo', 'inicio', 'fin', 'prioridad', 'animacion', 'cantidad', 'velocidad', 'colores', 'decoracion', 'gorro', 'gorro_x', 'gorro_y', 'gorro_alto', 'gorro_giro', 'etiqueta_hero', 'color_etiqueta', 'banner_color_1', 'banner_color_2', 'lateral_1', 'lateral_2', 'lateral_3', 'lateral_4', 'separador', 'hero_imagen', 'musica_url'],
     Secciones: ['id', 'titulo', 'descripcion', 'icono', 'paleta', 'url', 'activo', 'ubicacion', 'orden', 'descripcion_inicio'],
     Enlaces: ['id', 'seccion', 'grupo', 'texto', 'icono', 'url', 'clave', 'destacado', 'abre', 'orden', 'activo'],
     Calculadoras: ['id', 'nombre', 'imagen', 'url', 'color', 'orden', 'activo'],
@@ -797,6 +809,7 @@
     cantidad: 'Cantidad de partículas', velocidad: 'Velocidad', colores: 'Colores (separados por coma)', decoracion: 'Decoración (luces, banderines, ninguna)',
     gorro: 'Gorro del logo (santa, bruja, ninguno o archivo)', gorro_x: 'Gorro: posición X', gorro_y: 'Gorro: posición Y', gorro_alto: 'Gorro: tamaño', gorro_giro: 'Gorro: giro',
     etiqueta_hero: 'Etiqueta del banner', color_etiqueta: 'Color de la etiqueta', banner_color_1: 'Banner: color 1', banner_color_2: 'Banner: color 2',
+    lateral_1: 'Barras laterales: color de los bordes (#rrggbb)', lateral_2: 'Barras laterales: color intermedio', lateral_3: 'Barras laterales: color principal', lateral_4: 'Barras laterales: color del centro (línea fina)', separador: 'Separadores entre columnas (#rrggbb)',
     hero_imagen: 'Imagen del banner (archivo)', musica_url: 'Música (enlace mp3, opcional)'
   };
   var AJ = [
