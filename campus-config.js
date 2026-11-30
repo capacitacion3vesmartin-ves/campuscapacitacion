@@ -902,17 +902,43 @@
       '#cv-pop{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;max-height:55vh;overflow:auto;padding:12px;background:#fff;color:#17261d;border-top:3px solid #f07d00;font:500 .85rem system-ui;box-shadow:0 -8px 24px rgba(0,0,0,.25)}' +
       '#cv-pop .cv-r{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}#cv-pop input[type=text]{flex:1;min-width:180px;padding:8px;border:1.5px solid #ccd;border-radius:8px}' +
       '#cv-pop code{font-size:.72rem;word-break:break-all;background:#eef;padding:2px 5px;border-radius:5px}' +
-      '.cv-hov{outline:2px dashed #f07d00!important;outline-offset:-2px}.cv-sel{outline:3px solid #f07d00!important;outline-offset:-3px}#campus-master{z-index:2147483200!important}#cv-out{position:fixed;right:12px;top:58px;z-index:2147483100;padding:10px 16px;border:0;border-radius:999px;background:#d7263d;color:#fff;font:700 .85rem system-ui;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}#campus-prev{display:none!important}';
+      '.cv-hov{outline:2px dashed #f07d00!important;outline-offset:-2px}.cv-sel{outline:3px solid #f07d00!important;outline-offset:-3px}#campus-master{z-index:2147483200!important}#cv-out{position:fixed;right:12px;top:calc(var(--cvh,50px) + 8px);z-index:2147483100;padding:10px 16px;border:0;border-radius:999px;background:#d7263d;color:#fff;font:700 .85rem system-ui;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}#campus-prev{display:none!important}' +
+      'html.cv-on{padding-top:var(--cvh,0px);padding-bottom:var(--cvp,0px);scroll-padding-top:var(--cvh,0px)}html.cv-on header{top:var(--cvh,0px)!important}' +
+      '#cv-info{font:600 .78rem system-ui;color:#3b4a40;padding-bottom:7px;margin-bottom:6px;border-bottom:1px solid #e3e7e4;line-height:1.4;word-break:break-word}#cv-info a{color:#c25f00}';
     var edit = document.createElement('style'); edit.id = 'campus-edit-css';
+    var ICO_MST = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg>';
+    var ICO_UP = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>';
     var bar = document.createElement('div'); bar.id = 'cv-bar';
-    bar.innerHTML = '<b>Editor visual</b>' + (mstEl ? '<button id="cv-mst" type="button">🛡 Panel master</button>' : '') + '<span>Toca cualquier parte del campus</span><select id="cv-tema"></select><button id="cv-lad" type="button">Columnas</button><button id="cv-lista" type="button">Mis plantillas</button><button id="cv-save" type="button">Guardar plantilla</button><button id="cv-salir" type="button">Salir</button>';
-    var pop = document.createElement('div'); pop.id = 'cv-pop'; pop.innerHTML = 'Toca un botón, tarjeta, banner o el fondo para cambiarle el color o ponerle una imagen.';
-    document.head.appendChild(chrome); document.head.appendChild(edit); document.body.appendChild(bar); document.body.appendChild(pop);
+    bar.innerHTML = '<b>Editor visual</b>' + (mstEl ? '<button id="cv-mst" type="button">' + ICO_MST + ' Panel master</button>' : '') + '<span>Toca cualquier parte del campus</span><select id="cv-tema"></select><button id="cv-lad" type="button">Columnas</button><button id="cv-lista" type="button">Mis plantillas</button><button id="cv-save" type="button">Guardar plantilla</button><button id="cv-salir" type="button">Salir</button>';
+    var popBox = document.createElement('div'); popBox.id = 'cv-pop';
+    var info = document.createElement('div'); info.id = 'cv-info';
+    var pop = document.createElement('div'); pop.id = 'cv-body'; pop.innerHTML = 'Toca un botón, tarjeta, banner o el fondo para cambiarle el color o ponerle una imagen.';
+    popBox.appendChild(info); popBox.appendChild(pop);
+    document.head.appendChild(chrome); document.head.appendChild(edit); document.body.appendChild(bar); document.body.appendChild(popBox);
+    /* La barra negra y la de abajo empujan la página: no tapan nada */
+    var rootEl = document.documentElement; rootEl.classList.add('cv-on');
+    function medir() { rootEl.style.setProperty('--cvh', bar.offsetHeight + 'px'); rootEl.style.setProperty('--cvp', popBox.offsetHeight + 'px'); }
+    medir(); window.addEventListener('resize', medir);
+    var ro = typeof ResizeObserver === 'function' ? new ResizeObserver(medir) : null;
+    if (ro) { ro.observe(bar); ro.observe(popBox); }
+    var vista = tema;
+    function infoHtml(t) {
+      var cfg = (DATA && DATA.config) || {}, mu = (t && t.musica_url) || cfg.musica_url || '', p = [];
+      p.push('Tema: <b>' + (t ? esc(t.nombre || t.id) : 'sin tema (diseño base)') + '</b>');
+      if (t && (t.inicio || t.fin)) p.push(esc(t.inicio || '') + ' → ' + esc(t.fin || ''));
+      if (t && t.animacion) p.push('Animación: ' + esc(t.animacion));
+      if (t && t.hero_titulo) p.push('Banner: ' + esc(t.hero_titulo));
+      var corto = mu.length > 70 ? mu.slice(0, 67) + '…' : mu;
+      p.push('Música: ' + (mu ? (/^https?:\/\//i.test(mu) ? '<a href="' + esc(mu) + '" target="_blank" rel="noopener">' + esc(corto) + '</a>' : esc(corto)) + ((t && t.musica_url) ? '' : ' (general)') : 'ninguna'));
+      return p.join(' · ');
+    }
+    function pintarInfo() { info.innerHTML = infoHtml(vista); }
+    pintarInfo();
     var sel = null, hov = null, todos = false, editId = '';
     function temaDe(id) { return ((DATA && DATA.temas) || []).filter(function (x) { return x.id === id; })[0] || null; }
     function llenarSelect() {
       var sl = bar.querySelector('#cv-tema');
-      sl.innerHTML = '<option value="">➕ Nueva plantilla</option>' + ((DATA && DATA.temas) || []).map(function (t) { return '<option value="' + esc(t.id) + '">✏️ ' + esc(t.nombre || t.id) + '</option>'; }).join('');
+      sl.innerHTML = '<option value="">+ Nueva plantilla</option>' + ((DATA && DATA.temas) || []).map(function (t) { return '<option value="' + esc(t.id) + '">' + esc(t.nombre || t.id) + '</option>'; }).join('');
       sl.value = editId;
     }
     llenarSelect();
@@ -959,7 +985,7 @@
       pop.innerHTML = '<div class="cv-r"><b>Elemento:</b> <code>' + esc(k) + '</code></div>' +
         '<div class="cv-r"><label>Fondo <input type="color" id="cv-bg" value="' + hex(cur.bg) + '"></label><label>Color del texto <input type="color" id="cv-col" value="' + hex(cur.col) + '"></label></div>' +
         '<div class="cv-r"><input id="cv-img" type="text" list="cv-imgs" placeholder="Imagen de fondo: nombre de una imagen subida o enlace https" value="' + esc(cur.img || '') + '"></div>' +
-        '<div class="cv-r"><button id="cv-sub" type="button">📤 Subir imagen o GIF</button><input id="cv-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><span id="cv-subm"></span></div>' +
+        '<div class="cv-r"><button id="cv-sub" type="button">' + ICO_UP + ' Subir imagen o GIF</button><input id="cv-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><span id="cv-subm"></span></div>' +
         '<datalist id="cv-imgs">' + nombres.map(function (n) { return '<option value="' + esc(n) + '">'; }).join('') + '</datalist>' +
         '<label class="cv-r"><input type="checkbox" id="cv-todos"' + (todos ? ' checked' : '') + '> Aplicar a todos los iguales (mismos botones o tarjetas)</label>' +
         '<div class="cv-r"><button id="cv-up" type="button">↑ Elemento padre</button><button id="cv-quitar" type="button">Quitar cambios</button><button id="cv-ok" type="button">Listo</button></div>';
@@ -1003,14 +1029,16 @@
       document.removeEventListener('keydown', onKey, true); fuera.remove();
       document.removeEventListener('mouseover', onOver, true); document.removeEventListener('click', onClick, true);
       [].forEach.call(document.querySelectorAll('.cv-hov,.cv-sel'), function (x) { x.classList.remove('cv-hov', 'cv-sel'); });
-      [chrome, edit, bar, pop].forEach(function (x) { x.remove(); });
+      window.removeEventListener('resize', medir); if (ro) ro.disconnect();
+      rootEl.classList.remove('cv-on'); rootEl.style.removeProperty('--cvh'); rootEl.style.removeProperty('--cvp');
+      [chrome, edit, bar, popBox].forEach(function (x) { x.remove(); });
       if (mstEl) mstEl.hidden = !mstEstaba;
       if (keep !== true) { try { if (prevAntes === null) localStorage.removeItem(PREV_KEY); else localStorage.setItem(PREV_KEY, prevAntes); } catch (e) {} }
       editor.on = false; aplicar();
     }
     bar.querySelector('#cv-lad').onclick = panelLados;
     var bMst = bar.querySelector('#cv-mst');
-    if (bMst) bMst.onclick = function () { mstEl.hidden = !mstEl.hidden; bMst.textContent = mstEl.hidden ? '🛡 Panel master' : '✕ Ocultar panel'; };
+    if (bMst) bMst.onclick = function () { mstEl.hidden = !mstEl.hidden; bMst.innerHTML = mstEl.hidden ? ICO_MST + ' Panel master' : 'Ocultar panel'; };
     bar.querySelector('#cv-salir').onclick = salir; fuera.onclick = salir;
     function vistaTema(id) {
       try { localStorage.setItem(PREV_KEY, JSON.stringify({ tema: id || '', anim: true, intensidad: 100 })); } catch (e) {}
@@ -1020,7 +1048,7 @@
       editId = id; var t = temaDe(id);
       est = JSON.parse(JSON.stringify(leerEstilos(t)));
       if (sel) { sel.classList.remove('cv-sel'); sel = null; }
-      vistaTema(id);
+      vistaTema(id); vista = t; pintarInfo();
       pintar(); llenarSelect();
       pop.innerHTML = t ? 'Editando «' + esc(t.nombre || t.id) + '». Toca una parte para cambiarla o pulsa «Guardar plantilla» para cambiar fechas, música o textos.' : 'Nueva plantilla. Toca una parte del campus para empezar.';
     }
@@ -1042,7 +1070,7 @@
           var e = estadoTema(t), b = function (a, txt) { return '<button class="cm-btn" type="button" data-a="' + a + '" data-id="' + esc(t.id) + '">' + txt + '</button>'; };
           return '<div class="cm-card" style="margin:8px 0"><b>' + esc(t.nombre || t.id) + '</b><span style="background:' + e[1] + ';color:#fff;border-radius:999px;padding:2px 9px;font-size:.72rem;margin-left:6px">' + esc(e[0]) + '</span>' +
             '<div class="cm-h2" style="margin:4px 0">' + (t.inicio && t.fin ? esc(t.inicio) + ' → ' + esc(t.fin) : 'Sin fechas') + (t.estilos ? ' · con diseño visual' : '') + '</div>' +
-            '<div class="cm-row" style="flex-wrap:wrap">' + b('ed', 'Editar') + b('pr', '👁 Probar') + b('on', si(t.activo, true) ? 'Apagar' : 'Encender') + b('dup', 'Duplicar') + b('del', 'Borrar') + '</div></div>';
+            '<div class="cm-row" style="flex-wrap:wrap">' + b('ed', 'Editar') + b('pr', 'Probar') + b('on', si(t.activo, true) ? 'Apagar' : 'Encender') + b('dup', 'Duplicar') + b('del', 'Borrar') + '</div></div>';
         }).join('') : '<p class="cm-h2">Aún no hay plantillas.</p>';
       }
       function recargar() { return refrescar(true).then(pintarLista); }
