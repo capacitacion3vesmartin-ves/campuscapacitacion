@@ -5,6 +5,7 @@
    - Temas festivos: animaciones, gorro del logo, decoración del banner.
    - Panel master: botón "Configurar campus" tras ingresar la clave master (o Ctrl+Shift+M, o #master).
    Si la hoja no responde, la página sigue funcionando con sus datos locales.
+   Versión 6: Editor visual (tocar y cambiar color/imagen) y plantillas guardadas en la hoja Temas (columna estilos).
    Versión 5b: en mantenimiento no suena la música y hay botón «Volver al inicio».
    Versión 5: el mantenimiento ya no tapa la bienvenida (login); aparece solo al entrar al campus, con título, mensaje e imagen/GIF editables desde el Panel master.
    Versión 4: los temas pueden cambiar costados, separadores e imagen de fondo del banner; la etiqueta del banner conserva su diseño.
@@ -404,7 +405,7 @@
     v = String(v || '').trim();
     if (!v) return '';
     var u = String((d.imagenes || {})[v] || v);
-    var m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^#]*?id=)([\w-]+)/);
+    var m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^#]*?id=|thumbnail\?id=)([\w-]+)/);
     if (m) return 'https://lh3.googleusercontent.com/d/' + m[1];
     return /^https:\/\//i.test(u) ? u : '';
   }
@@ -817,6 +818,143 @@
     div.appendChild(b); document.body.appendChild(div);
   }
 
+  /* ------------------------- plantillas: estilos por elemento + editor visual ------------------------- */
+  var SEL_OK = /^[\w\s#.>:()+~-]+$/;
+  var ESTADO = /^(active|on|open|show|shown|hidden|out|sel|selected|hover|focus|chg|locked|visible|cv-[\w-]+)$/i;
+  var editor = { on: false };
+  function leerEstilos(tema) {
+    if (!tema || !tema.estilos) return {};
+    try { var o = JSON.parse(tema.estilos); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; }
+  }
+  function cssDe(est, d) {
+    var out = [];
+    Object.keys(est || {}).forEach(function (sel) {
+      if (!SEL_OK.test(sel)) return;
+      try { document.querySelector(sel); } catch (e) { return; }
+      var e = est[sel] || {}, r = [], bg = colorOk(e.bg), col = colorOk(e.col);
+      var img = e.img ? urlImgMant(d, e.img) : '';
+      if (img) {
+        r.push('background-image:url("' + img.replace(/["\\\n\r<>]/g, encodeURIComponent) + '")!important', 'background-size:cover!important', 'background-position:center!important', 'background-repeat:no-repeat!important');
+        if (bg) r.push('background-color:' + bg + '!important');
+      } else if (bg) r.push('background:' + bg + '!important');
+      if (col) r.push('color:' + col + '!important');
+      if (r.length) out.push(sel + '{' + r.join(';') + '}');
+    });
+    return out.join('\n');
+  }
+  function aplicarEstilos(d, tema) {
+    var st = $('campus-plantilla-css');
+    if (!st) { st = document.createElement('style'); st.id = 'campus-plantilla-css'; document.head.appendChild(st); }
+    st.textContent = editor.on ? '' : cssDe(leerEstilos(tema), d);
+  }
+  function clasesDe(el) {
+    return Array.prototype.filter.call(el.classList, function (c) { return /^[A-Za-z][\w-]*$/.test(c) && !ESTADO.test(c); }).slice(0, 2);
+  }
+  function selDe(el, todos) {
+    if (todos) { var c0 = clasesDe(el); return c0.length ? el.tagName.toLowerCase() + '.' + c0.join('.') : ''; }
+    var partes = [], cur = el;
+    while (cur && cur !== document.documentElement && partes.length < 7) {
+      if (cur.id && /^[A-Za-z][\w-]*$/.test(cur.id)) { partes.unshift('#' + cur.id); break; }
+      var c = clasesDe(cur), s = cur.tagName.toLowerCase() + (c.length ? '.' + c.join('.') : ''), p = cur.parentElement;
+      if (p) {
+        var iguales = Array.prototype.filter.call(p.children, function (h) { return h.matches(s); });
+        if (iguales.length > 1) s += ':nth-child(' + (Array.prototype.indexOf.call(p.children, cur) + 1) + ')';
+      }
+      partes.unshift(s);
+      try { if (document.querySelectorAll(partes.join(' > ')).length === 1) break; } catch (e) {}
+      cur = cur.parentElement;
+    }
+    return partes.join(' > ');
+  }
+  function iniciarEditor() {
+    if (editor.on || !hasDOM || !DATA) return;
+    var d = DATA, tema = resolverTema(d, new Date());
+    var est = JSON.parse(JSON.stringify(leerEstilos(tema)));
+    editor.on = true; aplicarEstilos(d, tema);
+    var chrome = document.createElement('style');
+    chrome.textContent = '#cv-bar{position:fixed;top:0;left:0;right:0;z-index:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:#17261d;color:#fff;font:600 .85rem system-ui}' +
+      '#cv-bar span{opacity:.75;font-weight:500;flex:1;min-width:120px}#cv-bar button,#cv-pop button{padding:8px 12px;border:0;border-radius:9px;font:700 .8rem system-ui;cursor:pointer;background:#fff;color:#17261d;border:1px solid #ccd}' +
+      '#cv-bar #cv-save,#cv-pop #cv-ok{background:#f07d00;color:#fff;border-color:#f07d00}' +
+      '#cv-pop{position:fixed;left:0;right:0;bottom:0;z-index:600;max-height:55vh;overflow:auto;padding:12px;background:#fff;color:#17261d;border-top:3px solid #f07d00;font:500 .85rem system-ui;box-shadow:0 -8px 24px rgba(0,0,0,.25)}' +
+      '#cv-pop .cv-r{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}#cv-pop input[type=text]{flex:1;min-width:180px;padding:8px;border:1.5px solid #ccd;border-radius:8px}' +
+      '#cv-pop code{font-size:.72rem;word-break:break-all;background:#eef;padding:2px 5px;border-radius:5px}' +
+      '.cv-hov{outline:2px dashed #f07d00!important;outline-offset:-2px}.cv-sel{outline:3px solid #f07d00!important;outline-offset:-3px}#campus-master{z-index:700!important}';
+    var edit = document.createElement('style'); edit.id = 'campus-edit-css';
+    var bar = document.createElement('div'); bar.id = 'cv-bar';
+    bar.innerHTML = '<b>Editor visual</b><span>Toca cualquier parte del campus</span><button id="cv-save" type="button">Guardar plantilla</button><button id="cv-salir" type="button">Salir</button>';
+    var pop = document.createElement('div'); pop.id = 'cv-pop'; pop.innerHTML = 'Toca un botón, tarjeta, banner o el fondo para cambiarle el color o ponerle una imagen.';
+    document.head.appendChild(chrome); document.head.appendChild(edit); document.body.appendChild(bar); document.body.appendChild(pop);
+    var sel = null, hov = null, todos = false;
+    function propio(t) { return t && t.closest && t.closest('#cv-bar,#cv-pop,#campus-master'); }
+    function pintar() { edit.textContent = cssDe(est, DATA); }
+    function clave() { return selDe(sel, todos) || selDe(sel, false); }
+    function poner(campo, v) {
+      var k = clave(), o = est[k] = est[k] || {};
+      if (v) o[campo] = v; else delete o[campo];
+      if (!Object.keys(o).length) delete est[k];
+      pintar();
+    }
+    function hex(v) { return colorOk(v) && /^#[0-9a-f]{6}$/i.test(v) ? v : '#ffffff'; }
+    function panel() {
+      var k = clave(), cur = est[k] || {};
+      var nombres = Object.keys((DATA && DATA.imagenes) || {}).sort();
+      pop.innerHTML = '<div class="cv-r"><b>Elemento:</b> <code>' + esc(k) + '</code></div>' +
+        '<div class="cv-r"><label>Fondo <input type="color" id="cv-bg" value="' + hex(cur.bg) + '"></label><label>Color del texto <input type="color" id="cv-col" value="' + hex(cur.col) + '"></label></div>' +
+        '<div class="cv-r"><input id="cv-img" type="text" list="cv-imgs" placeholder="Imagen de fondo: nombre de una imagen subida o enlace https" value="' + esc(cur.img || '') + '"></div>' +
+        '<datalist id="cv-imgs">' + nombres.map(function (n) { return '<option value="' + esc(n) + '">'; }).join('') + '</datalist>' +
+        '<label class="cv-r"><input type="checkbox" id="cv-todos"' + (todos ? ' checked' : '') + '> Aplicar a todos los iguales (mismos botones o tarjetas)</label>' +
+        '<div class="cv-r"><button id="cv-up" type="button">↑ Elemento padre</button><button id="cv-quitar" type="button">Quitar cambios</button><button id="cv-ok" type="button">Listo</button></div>';
+      var q = function (id) { return pop.querySelector(id); };
+      q('#cv-bg').oninput = function () { poner('bg', this.value); };
+      q('#cv-col').oninput = function () { poner('col', this.value); };
+      q('#cv-img').onchange = q('#cv-img').oninput = function () { poner('img', this.value.trim()); };
+      q('#cv-todos').onchange = function () { todos = this.checked; panel(); };
+      q('#cv-up').onclick = function () { if (sel && sel.parentElement && sel.parentElement !== document.documentElement) elegir(sel.parentElement); };
+      q('#cv-quitar').onclick = function () { delete est[clave()]; pintar(); panel(); };
+      q('#cv-ok').onclick = function () { if (sel) sel.classList.remove('cv-sel'); sel = null; pop.innerHTML = 'Toca otra parte para seguir editando, o pulsa «Guardar plantilla».'; };
+    }
+    function elegir(el) {
+      if (sel) sel.classList.remove('cv-sel');
+      if (hov) { hov.classList.remove('cv-hov'); hov = null; }
+      sel = el; el.classList.add('cv-sel'); panel();
+    }
+    function onOver(e) { if (propio(e.target)) return; if (hov) hov.classList.remove('cv-hov'); hov = e.target; hov.classList.add('cv-hov'); }
+    function onClick(e) { if (propio(e.target)) return; e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); elegir(e.target); }
+    document.addEventListener('mouseover', onOver, true);
+    document.addEventListener('click', onClick, true);
+    function salir() {
+      document.removeEventListener('mouseover', onOver, true); document.removeEventListener('click', onClick, true);
+      [].forEach.call(document.querySelectorAll('.cv-hov,.cv-sel'), function (x) { x.classList.remove('cv-hov', 'cv-sel'); });
+      [chrome, edit, bar, pop].forEach(function (x) { x.remove(); });
+      editor.on = false; aplicar();
+    }
+    bar.querySelector('#cv-salir').onclick = salir;
+    bar.querySelector('#cv-save').onclick = function () {
+      if (!Object.keys(est).length) { pop.innerHTML = 'Primero cambia algo: toca una parte del campus.'; return; }
+      var ov = modal('<div class="cm-h"><b>Guardar como plantilla</b><button class="cm-x" type="button" aria-label="Cerrar">' + ico('x', 16) + '</button></div><div class="cm-b">' +
+        '<label for="cv-n">Nombre de la plantilla</label><input id="cv-n" type="text" placeholder="Ej. Día de la mujer">' +
+        '<label for="cv-d1">Desde (se repite cada año)</label><input id="cv-d1" type="date"><label for="cv-d2">Hasta</label><input id="cv-d2" type="date">' +
+        '<label for="cv-t1">Título del banner (opcional)</label><input id="cv-t1" type="text"><label for="cv-t2">Subtítulo del banner (opcional)</label><input id="cv-t2" type="text">' +
+        '<label for="cv-mu">Música: enlace mp3 (opcional)</label><input id="cv-mu" type="text" placeholder="https://...">' +
+        '<small class="cm-h2">Sin fechas se guarda pero no se activa sola: la eliges en «Tema» del panel.</small>' +
+        '<div class="cm-msg err" id="cv-e"></div><div class="cm-row"><button class="cm-btn cm-pri" id="cv-go" type="button">Guardar</button></div></div>');
+      ov.querySelector('.cm-x').onclick = function () { ov.remove(); };
+      ov.querySelector('#cv-go').onclick = function () {
+        var v = function (id) { return ov.querySelector(id).value.trim(); }, e = ov.querySelector('#cv-e');
+        if (!v('#cv-n')) { e.textContent = 'Escribe un nombre para la plantilla.'; return; }
+        var d1 = v('#cv-d1'), d2 = v('#cv-d2');
+        if ((d1 && !d2) || (!d1 && d2)) { e.textContent = 'Indica las dos fechas (desde y hasta) o déjalas vacías.'; return; }
+        e.textContent = 'Guardando…';
+        post('fila_guardar', { hoja: 'Temas', fila: {
+          nombre: v('#cv-n'), activo: 'SI', prioridad: '5', inicio: d1 ? d1.slice(5) : '', fin: d2 ? d2.slice(5) : '',
+          hero_titulo: v('#cv-t1'), hero_subtitulo: v('#cv-t2'), musica_url: v('#cv-mu'), estilos: JSON.stringify(est)
+        } }).then(function () { return refrescar(true); })
+          .then(function () { ov.remove(); pop.innerHTML = 'Plantilla guardada. Puedes seguir editando o pulsar «Salir».'; })
+          .catch(function (er) { e.textContent = er.message; });
+      };
+    };
+  }
+
   /* ------------------------- pipeline principal ------------------------- */
   function aplicar() {
     if (!DATA || !hasDOM) return;
@@ -826,6 +964,7 @@
     if (hooks && hooks.setData) { try { hooks.setData(build(DATA, tema, hoy)); } catch (e) { console.error('[campus] datos', e); } }
     try { aplicarTextos(DATA, tema); } catch (e) { console.error(e); }
     try { aplicarTema(DATA, tema); } catch (e) { console.error(e); }
+    try { aplicarEstilos(DATA, tema); } catch (e) { console.error(e); }
     try { aviso(DATA, hoy); mantenimiento(DATA); badgePrev(DATA); } catch (e) { console.error(e); }
     vigilarIngreso(); iniciarGesto();
   }
@@ -992,6 +1131,7 @@
         '<label for="cm-mimg">Imagen o GIF (opcional)</label><input id="cm-mimg" type="text" list="cm-imgs" placeholder="Nombre de una imagen subida, o enlace https / de Drive" value="' + esc(cfg.mantenimiento_imagen || '') + '">' +
         '<small class="cm-h2">Sube el archivo en «Imágenes» (admite GIF) y escribe aquí su nombre, o pega un enlace. Déjalo vacío para no mostrar imagen.</small>' +
         '<div class="cm-row"><button class="cm-btn" id="cm-mprev" type="button">Ver cómo se ve</button></div></div></div>' +
+      '<div class="cm-card"><h4>Editor visual</h4><small class="cm-h2">Toca cualquier parte del campus para cambiarle el color o ponerle una imagen, y guárdalo como plantilla con fechas, música y textos.</small><div class="cm-row"><button class="cm-btn cm-pri" id="cm-ev" type="button">Abrir editor visual</button></div></div>' +
       '<div class="cm-row"><button class="cm-btn" id="cm-prev" type="button">Probar en mi pantalla</button><button class="cm-btn cm-pri" id="cm-pub" type="button">Publicar para todos</button></div></section>';
     var paneTextos = '<section class="cm-pane" data-pane="textos" hidden><div class="cm-ph"><h3>Textos del campus</h3><p>Banner, pantalla del PIN, títulos, pie de página y música. Los campos que cambies se marcan en naranja hasta que los guardes.</p></div>' +
       textosHtml + '<div class="cm-sticky"><span class="cm-h2" id="cm-chg" style="margin:0">Sin cambios</span><button class="cm-btn cm-pri" id="cm-as" type="button">Guardar textos</button></div></section>';
@@ -1048,6 +1188,7 @@
     function filas(hoja) { return (DATA && DATA[KEYS[hoja]]) || []; }
     function colsDe(hoja) {
       var c = ((DATA && DATA.esquema) || ESQ_DEF)[hoja] || ESQ_DEF[hoja];
+      c = c.filter(function (k) { return k !== 'estilos'; });
       if (hoja !== 'Temas') return c;
       return c.concat(['banner_imagen', 'color_lados', 'imagen_lados', 'ancho_lados', 'color_separador'].filter(function (k) { return c.indexOf(k) < 0; }));
     }
@@ -1174,6 +1315,7 @@
       else { o.tema = v === '__ninguno' ? '' : v; try { localStorage.setItem(PREV_KEY, JSON.stringify(o)); } catch (e) {} }
       aplicar(); m('Vista previa aplicada solo en tu pantalla.', true);
     };
+    $$('#cm-ev').onclick = function () { ov.remove(); iniciarEditor(); };
     $$('#cm-mprev').onclick = function () {
       previaMantenimiento(DATA, { mantenimiento_titulo: $$('#cm-mtit').value, mantenimiento_mensaje: $$('#cm-mm').value, mantenimiento_imagen: $$('#cm-mimg').value.trim() });
     };
@@ -1337,6 +1479,7 @@
       }
       abrirMaster();
     },
+    abrirEditorVisual: iniciarEditor,
     abrirEditor: function (k, hoja) { hojaPend = hoja || ''; return Campus.abrirMaster(k); },
     setMaster: function (k) {
       if (!hasDOM || !k) return;
