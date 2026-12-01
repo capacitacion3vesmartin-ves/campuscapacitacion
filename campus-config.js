@@ -5,6 +5,7 @@
    - Temas festivos: animaciones, gorro del logo, decoración del banner.
    - Panel master: botón "Configurar campus" tras ingresar la clave master (o Ctrl+Shift+M, o #master).
    Si la hoja no responde, la página sigue funcionando con sus datos locales.
+   Versión 9: Editor visual con pestaña «Texto»: toca cualquier texto del campus y cámbialo (se guarda con la plantilla).
    Versión 8: Editor visual más dinámico: pestañas (Color, Imagen, Esquinas, Animación, Columnas), barras que se ocultan con flechas, panel que se estira, botón «Ver como», deshacer/rehacer, quitar cada cambio aplicado, esquinas con vista previa y 10 animaciones nuevas.
    Versión 7: «Mis plantillas» (estado, probar, encender/apagar, duplicar, borrar) y subida de imagen/GIF desde el equipo en el Editor visual.
    Versión 6b: el Editor visual también abre y guarda los temas festivos existentes (fechas, música, textos y estilos).
@@ -1025,10 +1026,30 @@
     });
     return out.join('\n');
   }
+  /* ---- textos editados desde el Editor visual (clave «tx» dentro de «estilos»: posición del nodo de texto -> texto nuevo) ---- */
+  var TXT_TOC = [];
+  function origTxt(n) { for (var i = 0; i < TXT_TOC.length; i++) if (TXT_TOC[i].n === n) return TXT_TOC[i].o; return n.nodeValue; }
+  function aplicarTxEdit(est) {
+    for (var k = TXT_TOC.length - 1; k >= 0; k--) { try { TXT_TOC[k].n.nodeValue = TXT_TOC[k].o; } catch (x) {} }
+    TXT_TOC = [];
+    Object.keys(est || {}).forEach(function (sel) {
+      var e = est[sel]; if (!e || !e.tx || !SEL_OK.test(sel)) return;
+      var els; try { els = document.querySelectorAll(sel); } catch (x) { return; }
+      [].forEach.call(els, function (el) {
+        Object.keys(e.tx).forEach(function (i) {
+          var n = el.childNodes[+i]; if (!n || n.nodeType !== 3) return;
+          var o = n.nodeValue; if (!o.trim()) return;
+          TXT_TOC.push({ n: n, o: o });
+          n.nodeValue = o.match(/^\s*/)[0] + String(e.tx[i]) + o.match(/\s*$/)[0];
+        });
+      });
+    });
+  }
   function aplicarEstilos(d, tema) {
     var st = $('campus-plantilla-css');
     if (!st) { st = document.createElement('style'); st.id = 'campus-plantilla-css'; document.head.appendChild(st); }
     st.textContent = editor.on ? '' : cssDe(leerEstilos(tema), d);
+    if (!editor.on) aplicarTxEdit(leerEstilos(tema));
   }
   function clasesDe(el) {
     return Array.prototype.filter.call(el.classList, function (c) { return /^[A-Za-z][\w-]*$/.test(c) && !ESTADO.test(c); }).slice(0, 2);
@@ -1083,6 +1104,7 @@
       '#cv-pop .cv-sw{display:inline-flex;gap:6px;align-items:center;font-weight:600}',
       '#cv-pop .cv-an{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}#cv-pop .cv-an button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;font-size:.74rem}#cv-pop .cv-an button b{font-size:1.35rem;line-height:1}#cv-pop .cv-an button.on{outline:2px solid #f07d00;background:#fff3e6}',
       '#cv-pop .cv-hint{padding:14px;color:#5a6a60;text-align:center}',
+      '#cv-pop textarea.cv-tx{width:100%;box-sizing:border-box;min-height:62px;padding:9px;border:1.5px solid #ccd;border-radius:8px;font:600 .95rem system-ui;resize:vertical}#cv-pop .cv-ori{font-size:.72rem;color:#7b8a80;margin-top:4px;word-break:break-word}',
       '#cv-flash{display:none;margin:4px 0;padding:7px 12px;border-radius:9px;background:#e6f6ec;color:#0a5a2b;font-weight:700}',
       '#cv-info{font:600 .78rem system-ui;color:#3b4a40;padding-bottom:7px;margin-bottom:4px;border-bottom:1px solid #e3e7e4;line-height:1.4;word-break:break-word}#cv-info a{color:#c25f00}',
       '.cv-ui.cv-pill{position:fixed;left:50%;transform:translateX(-50%);z-index:2147483000;display:none;padding:7px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35);animation:cvPop .2s ease}#cv-pt{top:6px;background:#17261d!important;color:#fff!important;border-color:#17261d!important}#cv-pb{bottom:6px;background:#f07d00!important;color:#fff!important;border-color:#f07d00!important}',
@@ -1109,8 +1131,8 @@
       '<button id="cv-bmin" class="cv-ico" type="button" title="Ocultar barra" aria-label="Ocultar barra">' + chev('up') + '</button>';
 
     /* ---- panel de abajo: pestañas, se oculta con la flecha y se estira arrastrando el borde ---- */
-    var TABS = [['aspecto', 'Color'], ['imagen', 'Imagen'], ['esquinas', 'Esquinas'], ['anim', 'Animación'], ['lados', 'Columnas']];
-    var ELEM = { aspecto: 1, imagen: 1, esquinas: 1 };
+    var TABS = [['texto', 'Texto'], ['aspecto', 'Color'], ['imagen', 'Imagen'], ['esquinas', 'Esquinas'], ['anim', 'Animación'], ['lados', 'Columnas']];
+    var ELEM = { texto: 1, aspecto: 1, imagen: 1, esquinas: 1 };
     var popBox = document.createElement('div'); popBox.id = 'cv-pop'; popBox.className = 'cv-ui';
     popBox.innerHTML = '<div id="cv-grip" title="Arrastra para cambiar el alto · doble toque para restablecer"></div>' +
       '<div id="cv-head">' + TABS.map(function (t) { return '<button class="cv-tab" type="button" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '<span class="cv-sp"></span><button id="cv-pmin" class="cv-ico" type="button" title="Ocultar panel" aria-label="Ocultar panel">' + chev('down') + '</button></div>' +
@@ -1205,14 +1227,14 @@
     llenarSelect();
 
     function propio(t) { return t && t.closest && t.closest('.cv-ui,#campus-master,#mst'); }
-    function pintar() { edit.textContent = cssDe(est, DATA); }
+    function pintar() { edit.textContent = cssDe(est, DATA); aplicarTxEdit(est); }
     function clave() { return selDe(sel, todos) || selDe(sel, false); }
     function hex(v) { return colorOk(v) && /^#[0-9a-f]{6}$/i.test(v) ? v : '#ffffff'; }
     function soltar() {
       if (sel) { sel.classList.remove('cv-sel'); sel = null; }
       if (hov) { hov.classList.remove('cv-hov'); hov = null; }
     }
-    function ayuda() { return gateOn ? 'Pantalla de bienvenida: toca cualquier parte para cambiarla, o el borde para editar las columnas.' : 'Toca un botón, tarjeta, banner o el fondo del campus para cambiarle el color o ponerle una imagen.'; }
+    function ayuda() { return gateOn ? 'Pantalla de bienvenida: toca cualquier parte para cambiarla, o el borde para editar las columnas.' : 'Toca un texto, botón, tarjeta, banner o el fondo del campus: en «Texto» cambias lo que dice; en las otras pestañas, color o imagen.'; }
     var q = function (id) { return pop.querySelector(id); };
 
     /* ---- cambios sobre el elemento elegido, con opción de quitar cada uno ---- */
@@ -1244,12 +1266,15 @@
     function pintarSub() {
       var cur = est[clave()] || {};
       var chips = Object.keys(NOMBRE).filter(function (c) { return cur[c]; }).map(function (c) { return '<span class="cv-chip">' + NOMBRE[c] + '<button type="button" data-qc="' + c + '" title="Quitar ' + NOMBRE[c].toLowerCase() + '" aria-label="Quitar ' + NOMBRE[c].toLowerCase() + '">✕</button></span>'; }).join('');
+      var eTx = est[selDe(sel, false)];
+      if (eTx && eTx.tx) chips += '<span class="cv-chip">Texto<button type="button" data-qc="tx" title="Restaurar el texto original" aria-label="Restaurar el texto original">✕</button></span>';
       subEl.innerHTML = '<div class="cv-r"><code>' + esc(clave()) + '</code><button id="cv-up" type="button">↑ Elemento padre</button><label class="cv-sw"><input type="checkbox" id="cv-todos"' + (todos ? ' checked' : '') + '> Aplicar a todos los iguales</label><button id="cv-ok" type="button">Listo</button></div>' +
         '<div class="cv-r">' + (chips ? '<small>Aplicado aquí:</small>' + chips + '<button class="cv-q" id="cv-qall" type="button">Quitar todo</button>' : '<small>Este elemento aún no tiene cambios.</small>') + '</div>';
     }
     subEl.onclick = function (e) {
       var b = e.target.closest('button'); if (!b || !sel) return;
-      if (b.hasAttribute('data-qc')) quitar(b.getAttribute('data-qc'));
+      if (b.getAttribute('data-qc') === 'tx') quitarTx();
+      else if (b.hasAttribute('data-qc')) quitar(b.getAttribute('data-qc'));
       else if (b.id === 'cv-qall') quitarTodo();
       else if (b.id === 'cv-up') { if (sel.parentElement && sel.parentElement !== document.documentElement) elegir(sel.parentElement); }
       else if (b.id === 'cv-ok') { soltar(); render(); }
@@ -1257,6 +1282,54 @@
     subEl.onchange = function (e) { if (e.target.id === 'cv-todos') { todos = e.target.checked; render(); } };
 
     /* ---- pestañas ---- */
+    /* ---- pestaña Texto: cambiar lo que dice el elemento tocado ---- */
+    function nodosTxt(el, cur) {
+      var r = [];
+      if (/^(SCRIPT|STYLE|TEXTAREA|SELECT)$/.test(el.tagName)) return r;
+      for (var i = 0; i < el.childNodes.length; i++) {
+        var n = el.childNodes[i];
+        if (n.nodeType === 3 && (n.nodeValue.trim() || (cur && cur[i] !== undefined))) r.push({ i: i, n: n });
+      }
+      return r;
+    }
+    function vivoTx() {
+      var c = (est[selDe(sel, false)] || {}).tx || {};
+      [].forEach.call(pop.querySelectorAll('[data-tst]'), function (x) { var on = c[x.getAttribute('data-tst')] !== undefined; x.textContent = on ? 'Modificado' : 'Sin cambio'; x.classList.toggle('on', on); });
+      [].forEach.call(pop.querySelectorAll('[data-tr]'), function (b) { b.disabled = c[b.getAttribute('data-tr')] === undefined; });
+    }
+    function ponerTx(i, val) {
+      snap(); var k = selDe(sel, false), o = est[k] = est[k] || {}, n = sel.childNodes[i];
+      var orig = n ? origTxt(n).trim() : '';
+      var v = val === null ? null : String(val).replace(/\s*[\r\n]+\s*/g, ' ').slice(0, 300);
+      o.tx = o.tx || {};
+      if (v === null || v.trim() === orig) delete o.tx[i]; else o.tx[i] = v;
+      if (!Object.keys(o.tx).length) delete o.tx;
+      if (!Object.keys(o).length) delete est[k];
+      pintar(); pintarSub(); if (tab === 'texto') vivoTx();
+    }
+    function quitarTx() {
+      var k = selDe(sel, false), o = est[k]; if (!o) return; snap(true);
+      delete o.tx; if (!Object.keys(o).length) delete est[k];
+      pintar(); render();
+    }
+    function tabTexto() {
+      var k = selDe(sel, false), cur = (est[k] && est[k].tx) || {}, lst = nodosTxt(sel, cur);
+      if (!lst.length) { pop.innerHTML = '<div class="cv-hint">Este elemento no tiene texto propio. Toca directamente sobre las letras, o usa «↑ Elemento padre» / «↓» según donde esté el texto.</div>'; return; }
+      pop.innerHTML = '<div class="cv-g">' + lst.map(function (x, j) {
+        var v = cur[x.i] !== undefined ? cur[x.i] : x.n.nodeValue.trim(), o = origTxt(x.n).trim();
+        return '<div class="cv-c"><h5>Texto' + (lst.length > 1 ? ' ' + (j + 1) : '') + '</h5>' +
+          '<textarea class="cv-tx" data-i="' + x.i + '" maxlength="300" rows="2" aria-label="Texto">' + esc(v) + '</textarea>' +
+          '<div class="cv-r"><span class="cv-st" data-tst="' + x.i + '"></span><button class="cv-q" type="button" data-tr="' + x.i + '">↺ Original</button></div>' +
+          '<div class="cv-ori">Original: ' + esc(o.length > 80 ? o.slice(0, 77) + '…' : o) + '</div></div>';
+      }).join('') + '</div>';
+      [].forEach.call(pop.querySelectorAll('.cv-tx'), function (ta) {
+        ta.oninput = function () { ponerTx(+ta.getAttribute('data-i'), ta.value); };
+      });
+      [].forEach.call(pop.querySelectorAll('[data-tr]'), function (b) {
+        b.onclick = function () { snap(true); ponerTx(+b.getAttribute('data-tr'), null); render(); };
+      });
+      vivoTx();
+    }
     function tabAspecto() {
       var cur = est[clave()] || {};
       pop.innerHTML = '<div class="cv-g">' +
@@ -1393,13 +1466,13 @@
       subEl.style.display = hayEl ? '' : 'none';
       if (ELEM[tab] && !sel) { pop.innerHTML = '<div class="cv-hint">' + ayuda() + '</div>'; return; }
       if (hayEl) pintarSub();
-      ({ aspecto: tabAspecto, imagen: tabImagen, esquinas: tabEsquinas, anim: tabAnim, lados: tabLados })[tab]();
+      ({ texto: tabTexto, aspecto: tabAspecto, imagen: tabImagen, esquinas: tabEsquinas, anim: tabAnim, lados: tabLados })[tab]();
     }
     headEl.onclick = function (e) {
       var b = e.target.closest('.cv-tab'); if (!b) return;
       tab = b.getAttribute('data-tab'); if (popMin) { popMin = false; ajustarVisibles(); } render();
     };
-    render();
+    render(); pintar();
 
     /* ---- elegir elementos tocando la página ---- */
     function elegir(el) {
